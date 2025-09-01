@@ -1,5 +1,5 @@
-package test;
-import src.Map;
+package nom_projet.test;
+import nom_projet.src.Map;
 
 public class testMap {
     public static void main(String[] args){

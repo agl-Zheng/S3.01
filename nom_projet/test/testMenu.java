@@ -1,3 +1,6 @@
+package nom_projet.test;
+import nom_projet.src.Menu;
+
 import java.io.IOError;
 import java.io.IOException;
 
