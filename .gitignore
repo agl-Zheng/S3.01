@@ -1,0 +1,9 @@
+# CLASSES 
+*.class
+
+# VSCODE
+.vscode/
+
+# PACKAGES 
+*.zip
+*.tar.gz
