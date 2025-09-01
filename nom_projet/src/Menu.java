@@ -1,3 +1,5 @@
+package nom_projet.src;
+
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -28,7 +30,6 @@ public class Menu {
     }
 
     public boolean inputValidation() throws IOException{
-        Boolean rep = false;
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         this.ans = br.readLine();
         br.close();

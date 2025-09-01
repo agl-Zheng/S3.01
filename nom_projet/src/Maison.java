@@ -1,4 +1,5 @@
 package nom_projet.src;
+
 public class Maison {
     private int habitant;
     private char symbole;
