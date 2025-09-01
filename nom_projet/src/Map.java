@@ -1,16 +1,26 @@
-package nom_projet.src ;
+package src ;
+import java.rmi.NotBoundException;
 import java.util.ArrayList;
 
 import java.util.ArrayList;
+
 
 public class Map {
     private int nbLigne;
     private int nbColonne;
     private ArrayList<ArrayList<String>> contenu; //TODO: Temporaire à remplacer par ArrayList<ArrayList<Batiment>>
 
-    Map(int nbLigne, int nbColonne){
+    public Map(int nbLigne, int nbColonne){
         this.nbLigne = nbLigne;
         this.nbColonne = nbColonne;
+        this.contenu = new ArrayList<ArrayList<String>>();
+        // Initialisation des lignes
+        for (int i = 0; i < nbLigne; i++) {
+            this.contenu.add(new ArrayList<String>());
+            for (int j = 0; j < nbColonne; j++) {
+                this.contenu.get(i).add("");
+            }
+        }
     }
     public void setLongueur(int nb){
         this.nbLigne = nb;
@@ -20,7 +30,7 @@ public class Map {
         this.nbColonne = nb;
     }
 
-    public void setCellule(String contenu, int ligne, int colonne){
+    public void setCellule(String contenu, int ligne, int colonne) throws NotBoundException{
         if(ligne > 0 && ligne < nbLigne && colonne > 0 && colonne < nbColonne){
 
         }else{
@@ -31,8 +41,8 @@ public class Map {
     @Override
     public String toString(){
         String res = "";
-        for(ArrayList<String> ligne : this.contenu){
-            for(String cellule: ligne){
+        for(int i = 0; contenu.size() > i; i++){
+            for(int j = 0; contenu.get(i).size() > j; j++){
                 res+= "x";
             }
             res += "\n" ;
