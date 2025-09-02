@@ -18,6 +18,15 @@ public class Eau extends Ressource{
     public int getMax() {
         return max;
     }
+    
+
+    public int getIntake() {
+        return intake;
+    }
+
+    public int getOuttake() {
+        return outtake;
+    }
 
     public void setIntake(int intake) {
         this.intake = intake;

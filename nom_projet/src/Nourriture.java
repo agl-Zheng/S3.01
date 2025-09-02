@@ -19,6 +19,14 @@ public class Nourriture extends Ressource{
         return max;
     }
 
+    public int getIntake() {
+        return intake;
+    }
+
+    public int getOuttake() {
+        return outtake;
+    }
+
     public void setIntake(int intake) {
         this.intake = intake;
     }

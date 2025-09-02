@@ -15,6 +15,14 @@ public class Argent extends Ressource{
         return count;
     }
 
+    public int getIntake() {
+        return intake;
+    }
+
+    public int getOuttake() {
+        return outtake;
+    }
+
     public int getMax() {
         return max;
     }
