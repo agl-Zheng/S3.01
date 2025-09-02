@@ -10,6 +10,9 @@ public class Menu {
     private String msg;
     private ArrayList<String> options;
     private String ans;
+ 
+
+    
 
     public Menu(String label, String msg, String[] options){
         this.label = label;
@@ -22,11 +25,12 @@ public class Menu {
     }
     
     public String toString(){
-        String opts = this.label + '\n' + "---\n";
+        String opts = "["+ Couleurs.ANSI_RED + this.label.toUpperCase() + Couleurs.ANSI_RESET + "] \n";
         for (int i = 0; i < this.options.size(); i++){
             opts += this.options.get(i) + "\n";
         }
-        return opts + this.msg + " : ";
+        return opts + "-> " + this.msg + " : ";
+
     }
     
     public boolean inputValidation() throws IOException{
