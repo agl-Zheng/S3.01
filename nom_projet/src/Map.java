@@ -16,7 +16,9 @@ public class Map {
         for (int i = 0; i < nbLigne; i++) {
             this.contenu.add(new ArrayList<Batiment>());
             for (int j = 0; j < nbColonne; j++) {
-                this.contenu.get(i).add(new BatimentVide());
+                Maison caseVide = new Maison();
+                caseVide.setSymbol('.');
+                this.contenu.get(i).add(caseVide);
             }
         }
     }
@@ -29,7 +31,7 @@ public class Map {
     }
 
     public void setCellule(Batiment b, int ligne, int colonne) throws NotBoundException{
-        if(ligne > 0 && ligne < nbLigne && colonne > 0 && colonne < nbColonne){
+        if(ligne >= 0 && ligne < nbLigne && colonne >= 0 && colonne < nbColonne){
             this.contenu.get(colonne).set(ligne, b);
         }else{
             throw new NotBoundException("Case hors du tableau");
