@@ -36,6 +36,15 @@ public class Map {
         }
     }
 
+
+    public Batiment getCellule(int ligne, int colonne) throws NotBoundException {
+        if (ligne >= 0 && ligne < nbLigne && colonne >= 0 && colonne < nbColonne) {
+            return this.contenu.get(ligne).get(colonne);
+        } else {
+            throw new NotBoundException("Case hors du tableau");
+        }
+    }
+
     @Override
     public String toString(){
         String res = "";
