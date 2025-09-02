@@ -36,4 +36,9 @@ public class Maison extends Batiment{
     public int getCost() {
         return cost;
     }
+
+    public void setSymbol(char symbol) {
+        this.symbol = symbol;
+    }
+
 }

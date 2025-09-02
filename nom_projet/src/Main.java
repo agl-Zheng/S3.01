@@ -20,6 +20,6 @@ public class Main {
         try{map.setCellule(new Maison(), 3, 2);}
         catch(NotBoundException e){e.printStackTrace();}
         System.out.println(map);
-    
+
     }
 }

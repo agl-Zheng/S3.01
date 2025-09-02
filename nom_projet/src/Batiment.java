@@ -40,6 +40,6 @@ public abstract class Batiment {
 
     public String toString(){
         return symbol + " - "+ name.toUpperCase() + " - " + cost + " PO \n" + description;
-        }
+    }
 
 }
