@@ -1,0 +1,15 @@
+package nom_projet.src;
+
+public class BatimentVide {
+    private int inhabitant;
+    private char symbol;
+    private String name;
+    private int cost;
+
+    public BatimentVide() {
+        this.inhabitant = 0;
+        this.symbol = ' ';
+        this.name="vide";
+        this.cost=0;
+    }
+}
