@@ -13,7 +13,6 @@ public class testConstruire {
         
     Map map = new Map(10, 10);
     Construire c = new Construire(map);
-    map.setCellule(new Maison(), 1, 3);
     System.out.println(map);
     try{map = c.build();}
     catch(IOException ioe){ioe.printStackTrace();}
