@@ -8,6 +8,7 @@ import java.util.ArrayList;
 public class Curseur {
     Map map;
     ArrayList<Integer> coo;
+    Batiment buffer;
 
     public Curseur(Map map) throws NotBoundException{
         this.map = map;
@@ -17,19 +18,35 @@ public class Curseur {
 
         Maison croix = new Maison();
         croix.setSymbol('X');
-        this.map.setCellule(croix, 1, 1);
+        this.buffer = this.map.getCellule(0, 0);
+        this.map.setCellule(croix, 0, 0);
     }
 
-    public void moveCurseur(){
-        Scanner lecteur = new Scanner(System.in);
-        String direction = lecteur.nextLine();
-        System.out.println(direction);
-        lecteur.close();
-        if(direction.length()==1){
-            
+    public void moveCurseur(Scanner lecteur) throws NotBoundException{
+        this.map.setCellule(buffer,this.coo.get(0) , this.coo.get(1));
+        String entree = lecteur.nextLine();
+        System.out.println(entree);
+        if(entree.length()==1){
+            char direction = entree.charAt(0);
+            if(direction == 'd' && this.coo.get(0) < 10){ //TODO Faire get nb colonne 
+                this.coo.set(0, this.coo.get(0)+ 1);
+            }
+            else if(direction == 'q' && this.coo.get(0) > 0){
+                this.coo.set(0, this.coo.get(0)- 1);
+            }
+            else if(direction == 's' && this.coo.get(1) < 10){
+                this.coo.set(1, this.coo.get(1)+ 1);
+            }
+            else if(direction == 'z' && this.coo.get(1) > 0){
+                this.coo.set(1, this.coo.get(1)- 1);
+            }else{
+                System.out.println("Entréen invalide");
+            }
         }else{
             System.out.println("Entréen invalide");
         }
-
+        Maison croix = new Maison();
+        croix.setSymbol('X');
+        this.map.setCellule(croix, this.coo.get(0), this.coo.get(1));
     }
 }

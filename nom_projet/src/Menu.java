@@ -10,11 +10,11 @@ public class Menu {
     private String msg;
     private ArrayList<String> options;
     private String ans;
- 
+    private Map map;
 
     
 
-    public Menu(String label, String msg, String[] options){
+    public Menu(String label, String msg, String[] options, Map map){
         this.label = label;
         this.msg = msg;
         this.options = new ArrayList<>();
@@ -22,6 +22,15 @@ public class Menu {
             this.options.add(options[i]);
         }
         this.ans = "";
+        this.map = map;
+    }
+
+    public Menu(String label, String msg, ArrayList<String> options, Map map){
+        this.label = label;
+        this.msg = msg;
+        this.options = options;
+        this.ans = "";
+        this.map = map;
     }
     
     public String toString(){
@@ -36,8 +45,12 @@ public class Menu {
     public boolean inputValidation() throws IOException{
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         this.ans = br.readLine();
-        br.close();
-        if (!this.options.contains(this.ans.substring(0, 1).toUpperCase() + this.ans.substring(1, this.ans.length()).toLowerCase())) return false;
-        return true;
+        if (this.options.contains(this.ans.substring(0, 1).toUpperCase() + this.ans.substring(1, this.ans.length()).toLowerCase()) 
+        || this.options.contains(this.ans.toLowerCase())) return true;
+        return false;
+    }
+
+    public void callConstruct() throws IOException{
+        if (this.inputValidation() && this.ans.equalsIgnoreCase("construire")) new Construire(map);
     }
 }

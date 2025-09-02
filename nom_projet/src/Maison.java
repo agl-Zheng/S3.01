@@ -8,8 +8,8 @@ public class Maison extends Batiment{
 
     public Maison() {
         this.inhabitant = 4;
-        this.symbol = 'm';
-        this.name="maison";
+        this.symbol = 'M';
+        this.name="Maison";
         this.cost=4;
     }
 

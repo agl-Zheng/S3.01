@@ -1,0 +1,38 @@
+package nom_projet.src;
+
+public class BatimentVide extends Batiment{
+    private String name;
+    private String description;
+    private int cost;
+    private char symbol;
+    private String color;
+    
+    public BatimentVide(){
+        this.name="vide";
+        this.description="vide";
+        this.cost=0;
+        this.symbol=' ';
+        this.color=null;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public int getCost() {
+        return cost;
+    }
+
+    public char getSymbol() {
+        return symbol;
+    }
+
+    public String getColor() {
+        return color;
+    }
+    
+}
