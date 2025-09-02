@@ -1,11 +1,12 @@
 package nom_projet.test;
 
+
 import java.rmi.NotBoundException;
 import java.util.ArrayList;
 import java.util.Scanner;
+import nom_projet.src.*;
 
 import nom_projet.src.Curseur;
-import nom_projet.src.Maison;
 import nom_projet.src.Map;
 
 public class testcursor {
@@ -15,9 +16,15 @@ public class testcursor {
         Curseur temp = new Curseur(terrain);
         System.out.println(terrain);
         Scanner lecteur = new Scanner(System.in);
-        while (true) {
-            temp.moveCurseur(lecteur);
+        boolean actif = true;
+        ArrayList<Integer> cooConstru = new ArrayList<>();
+        while (actif) {
+            actif = temp.moveCurseur(lecteur);
+            cooConstru = temp.getCooCurseur();
             System.out.println(terrain);
         }
+        System.out.println(terrain);
+        System.out.println(cooConstru.get(0));
+        System.out.println(cooConstru.get(1));
     }
 }

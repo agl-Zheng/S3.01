@@ -5,6 +5,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.rmi.NotBoundException;
 import java.util.ArrayList;
+import java.util.Scanner;
 
 public class Construire {
     private Batiment[] batiments;
@@ -44,16 +45,22 @@ public class Construire {
         if (this.menu.inputValidation()){
             battype = this.menu.getAns();
             System.out.println("Où voulez-vous construire : ");
-            BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-            do {
-            ans = br.readLine();
-            l = new Location(ans, map);
-            stop = ans.equalsIgnoreCase("xx");  
-            }while(!l.convert() && !stop);
-            try{this.map.setCellule(this.parseBatiment(battype), l.getX(), l.getY());}
+
+                Curseur temp = new Curseur(map);
+                System.out.println(map);
+                Scanner lecteur = new Scanner(System.in);
+                boolean actif = true;
+                ArrayList<Integer> cooConstru = new ArrayList<>();
+                while (actif) {
+                    actif = temp.moveCurseur(lecteur);
+                    cooConstru = temp.getCooCurseur();
+                    System.out.println(map);
+                }
+
+            try{this.map.setCellule(this.parseBatiment(battype), cooConstru.get(0), cooConstru.get(1));}
             catch(NotBoundException e){e.printStackTrace();}
             System.out.println(this.map);
-        }
+            }
         return this.map;
     }
 }

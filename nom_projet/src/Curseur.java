@@ -22,7 +22,7 @@ public class Curseur {
         this.map.setCellule(croix, 0, 0);
     }
 
-    public void moveCurseur(Scanner lecteur) throws NotBoundException{
+    public boolean moveCurseur(Scanner lecteur) throws NotBoundException{
         this.map.setCellule(buffer,this.coo.get(0) , this.coo.get(1));
         String entree = lecteur.nextLine();
         System.out.println(entree);
@@ -39,7 +39,12 @@ public class Curseur {
             }
             else if(direction == 'z' && this.coo.get(1) > 0){
                 this.coo.set(1, this.coo.get(1)- 1);
-            }else{
+            }else if(direction == 'v'){
+                lecteur.close();
+                this.map.setCellule(buffer,this.coo.get(0) , this.coo.get(1));
+                return false;
+            }
+            else{
                 System.out.println("Entréen invalide");
             }
             this.buffer = this.map.getCellule(this.coo.get(1), this.coo.get(0));
@@ -49,10 +54,10 @@ public class Curseur {
         BatimentVide croix = new BatimentVide();
         croix.setSymbol('X');
         this.map.setCellule(croix, this.coo.get(0), this.coo.get(1));
+        return true;
     }
 
     public ArrayList<Integer> getCooCurseur() throws NotBoundException{
-        this.map.setCellule(buffer,this.coo.get(0) , this.coo.get(1));
         return this.coo;
     }
 }

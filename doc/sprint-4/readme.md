@@ -9,17 +9,16 @@ Malori ALVAREZ
 
 # Sprint 1
 
-Scrum Master : Emile CAMARD
+Scrum Master : Angel ZHENG
 
 ## Démo + Planification du sprint suivant
 
 ### Ce que nous avons fait durant ce sprint
 
-Le menu de base
+Nous avons réaliser les bases de la construction ainsi qu'un "curseur" 
 
 ### Ce que nous allons faire durant le prochain sprint
 
-Nous comptons réaliser les fonctionnalités de base que nous n’avons pas eu le temps de faire lors de ce sprint.
 
 ## Rétrospective
 
