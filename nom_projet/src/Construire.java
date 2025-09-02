@@ -27,15 +27,22 @@ public class Construire {
     }
 
     private Batiment parseBatiment(String bat){
-        if(this.batimentsNames.contains(bat)) return this.batiments[this.batimentsNames.indexOf(bat)];
+        for (String s : this.batimentsNames){
+            System.out.println(s + "," + bat);
+            if (s.equalsIgnoreCase(bat)) {
+                return this.batiments[this.batimentsNames.indexOf(bat.toLowerCase())];
+            }
+        }
         return new BatimentVide();
     }
 
-    public void build() throws IOException, NotBoundException{
+    public Map build() throws IOException, NotBoundException{
         String ans = "";
+        String battype = "";
         Location l = new Location("", map);
         System.out.println(this);
         if (this.menu.inputValidation()){
+            battype = this.menu.getAns();
             System.out.println("Où voulez-vous construire : ");
             BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
             do {
@@ -43,8 +50,11 @@ public class Construire {
             l = new Location(ans, map);
             }while(!l.convert());
             br.close();
-            try{this.map.setCellule(this.parseBatiment(ans), l.getX(), l.getY());}
+            System.out.println(l.getX() + "," + l.getY());
+            try{this.map.setCellule(this.parseBatiment(battype), l.getX(), l.getY());}
             catch(NotBoundException e){e.printStackTrace();}
+            System.out.println(this.map);
         }
+        return this.map;
     }
 }

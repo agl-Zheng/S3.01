@@ -9,8 +9,8 @@ public class Maison extends Batiment{
     public Maison() {
         this.inhabitant = 4;
         this.symbol = 'M';
-        this.name="Maison";
-        this.cost=4;
+        this.name = "maison";
+        this.cost = 4;
     }
 
     public int getHabitant() {
@@ -36,9 +36,4 @@ public class Maison extends Batiment{
     public int getCost() {
         return cost;
     }
-
-    public void setSymbol(char symbol) {
-        this.symbol = symbol;
-    }
-
 }

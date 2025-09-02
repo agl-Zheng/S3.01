@@ -53,4 +53,8 @@ public class Menu {
     public void callConstruct() throws IOException{
         if (this.inputValidation() && this.ans.equalsIgnoreCase("construire")) new Construire(map);
     }
+    
+    public String getAns() {
+        return ans;
+    }
 }

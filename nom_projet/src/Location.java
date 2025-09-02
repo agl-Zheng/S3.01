@@ -29,9 +29,9 @@ public class Location {
         if (this.coordonates.substring(0, 1).matches("[a-zA-Z]") && this.coordonates.substring(1).matches("[0-9]")){
             this.x = Integer.parseInt(this.coordonates.substring(1));
             if (this.coordonates.substring(0, 1).matches("[a-z]")){ 
-                this.y =  (int) (this.coordonates.charAt(0) - 'a');}
+                this.y =  (int) (this.coordonates.charAt(0) - 'a' + 1);}
             else if (this.coordonates.substring(0, 1).matches("[A-Z]")){ 
-                this.y =  (int) (this.coordonates.charAt(0) - 'A');}
+                this.y =  (int) (this.coordonates.charAt(0) - 'A' + 1);}
         }
         else{
             System.out.println("Les coordonnées sont hors du tableau");
