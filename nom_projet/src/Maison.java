@@ -4,13 +4,15 @@ public class Maison extends Batiment{
     private int inhabitant;
     private char symbol;
     private String name;
-    private int cost;
+    private int costA;
+    private int costM;
 
     public Maison() {
         this.inhabitant = 4;
         this.symbol = 'M';
         this.name = "maison";
-        this.cost = 4;
+        this.costA = 4;
+        this.costM = 2;
     }
 
     public int getHabitant() {
@@ -33,7 +35,7 @@ public class Maison extends Batiment{
         return name;
     }
 
-    public int getCost() {
-        return cost;
+    public int getCostA() {
+        return costA;
     }
 }
