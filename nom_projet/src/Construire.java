@@ -40,6 +40,7 @@ public class Construire {
         String ans = "";
         String battype = "";
         Location l = new Location("", map);
+        boolean stop = false;
         System.out.println(this);
         if (this.menu.inputValidation()){
             battype = this.menu.getAns();
@@ -48,7 +49,8 @@ public class Construire {
             do {
             ans = br.readLine();
             l = new Location(ans, map);
-            }while(!l.convert());
+            stop = ans.equalsIgnoreCase("xx");  
+            }while(!l.convert() && !stop);
             br.close();
             System.out.println(l.getX() + "," + l.getY());
             try{this.map.setCellule(this.parseBatiment(battype), l.getX(), l.getY());}
