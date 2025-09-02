@@ -2,6 +2,7 @@ package nom_projet.src;
 
 import java.io.IOException;
 import java.rmi.NotBoundException;
+import nom_projet.*;
 
 public class Main {
 
@@ -61,18 +62,21 @@ public class Main {
 
         Joueur joueur = new Joueur(nom);
         Map map2 = new Map(10, 10);
+        Menu menu;
         while (joueur.getArgentJ().getCount()>0 && joueur.getEauJ().getCount()>0 && joueur.getNourritureJ().getCount()>0) {
             System.out.println(map2);
             System.out.println("map de " +joueur.getName());
-            Menu menu = new Menu("Menu principale", "Que voulez vous faire",new String[]{"CONSTRUIRE","DETRUIRE","PASSER"}, map2);
-            try{
+            menu = new Menu("Menu principale", "Que voulez vous faire",new String[]{"Construire","Detruire","Passer"}, map2);
+           for (int i = 0; i < 3; i++){
+                System.out.println(map2);
                 System.out.println(menu);
-                menu.calls();
+                try{menu.calls();}
+        
+                catch(IOException e){System.err.println(e.getStackTrace());}
+                catch(NotBoundException nbe){System.err.println(nbe.getStackTrace());}
+                i++;
             }
-            catch(IOException e){
-                System.out.println(e);
-            }
-            joueur.getArgentJ().setOuttake(1500);
+            joueur.getArgentJ().setOuttake(50);
             joueur.getArgentJ().updateCompteur();
         }
     }
