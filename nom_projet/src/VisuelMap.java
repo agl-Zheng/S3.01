@@ -4,8 +4,6 @@ import java.util.ArrayList;
 
 public class VisuelMap {
     // méthode de génération de la map à intégrer à map :) 
-
-    private Map map = new Map(9, 19);
     public static void main(String[] args) {
         VisuelMap map = new VisuelMap();
         int l = 25; // pas toucher 25 c'est parfait
