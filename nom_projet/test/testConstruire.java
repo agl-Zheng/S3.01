@@ -4,7 +4,6 @@ import java.io.IOException;
 import java.rmi.NotBoundException;
 
 import nom_projet.src.Construire;
-import nom_projet.src.Maison;
 import nom_projet.src.Map;
 
 public class testConstruire {

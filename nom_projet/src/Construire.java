@@ -28,7 +28,6 @@ public class Construire {
 
     private Batiment parseBatiment(String bat){
         for (String s : this.batimentsNames){
-            System.out.println(s + "," + bat);
             if (s.equalsIgnoreCase(bat)) {
                 return this.batiments[this.batimentsNames.indexOf(bat.toLowerCase())];
             }
@@ -52,7 +51,6 @@ public class Construire {
             stop = ans.equalsIgnoreCase("xx");  
             }while(!l.convert() && !stop);
             br.close();
-            System.out.println(l.getX() + "," + l.getY());
             try{this.map.setCellule(this.parseBatiment(battype), l.getX(), l.getY());}
             catch(NotBoundException e){e.printStackTrace();}
             System.out.println(this.map);

@@ -68,7 +68,7 @@ public class Main {
             Menu menu = new Menu("Menu principale", "Que voulez vous faire",new String[]{"CONSTRUIRE","DETRUIRE","PASSER"}, map2);
             try{
                 System.out.println(menu);
-                menu.inputValidation();
+                menu.calls();
             }
             catch(IOException e){
                 System.out.println(e);
