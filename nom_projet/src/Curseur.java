@@ -42,6 +42,7 @@ public class Curseur {
             }else{
                 System.out.println("Entréen invalide");
             }
+            this.buffer = this.map.getCellule(this.coo.get(1), this.coo.get(0));
         }else{
             System.out.println("Entréen invalide");
         }

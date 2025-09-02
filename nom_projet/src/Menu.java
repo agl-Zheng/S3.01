@@ -3,6 +3,7 @@ package nom_projet.src;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.rmi.NotBoundException;
 import java.util.ArrayList;
 
 public class Menu {
@@ -45,30 +46,38 @@ public class Menu {
     public boolean inputValidation() throws IOException{
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         this.ans = br.readLine();
+        if (this.ans.length() == 0) return false;
         if (this.options.contains(this.ans.substring(0, 1).toUpperCase() + this.ans.substring(1, this.ans.length()).toLowerCase()) 
         || this.options.contains(this.ans.toLowerCase())) return true;
         return false;
     }
 
-    private void callConstruct(){
-        if (this.ans.equalsIgnoreCase("construire")) new Construire(map);
+    private boolean callConstruct() throws IOException, NotBoundException{
+        if (this.ans.equalsIgnoreCase("construire")) new Construire(map).build();
+        return true;
     }
     
-    private void callDestruct(){
+    private boolean callDestruct(){
         if (this.ans.equalsIgnoreCase("detruire")) new Detruire();
+        return true;
     }
 
-    private void callSkip(){
+    private boolean callSkip(){
         if (this.ans.equalsIgnoreCase("passer")) new Passer();
+        return true;
     }
 
-    public void calls() throws IOException{
-        if(this.inputValidation()){
-            callConstruct();
-            callDestruct();
-            callSkip();
-            System.out.println("Vous n'avez pas choisi une option valide, veuillez recommencer");
+    public void calls() throws IOException, NotBoundException{
+        boolean isSelected = false;
+        while(this.inputValidation() && !isSelected){
+            isSelected = callConstruct();
+            isSelected = callDestruct();
+            isSelected = callSkip();
+            if(!isSelected){
+                System.out.println("Vous n'avez pas choisi une option valide, veuillez recommencer");
+            }
         }
+        this.ans = "";
     }
 
     public String getAns() {

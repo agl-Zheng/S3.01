@@ -3,23 +3,24 @@ package nom_projet.test;
 import nom_projet.src.Map;
 import nom_projet.src.Menu;
 import java.io.IOException;
+import java.rmi.NotBoundException;
 
 public class testMenu {
     
 public static void main(String[] args) {
 
-    Map m = new Map(1,1);
+    Map m = new Map(10,10);
     
     Menu m1 = new Menu("Principal", "Que voulez-vous faire?", new String[]{"Construire", "Detruire"}, m);
-    Menu m2 = new Menu("Construire", "Que voulez-vous construire?", new String[]{"Maison", "Usine"}, m);
     
     //Affichage
-
-    System.out.println(m1);
-    System.out.println(m2);
-    
-    try{System.out.println(m1.inputValidation());}
-    catch(IOException e){System.err.println(e.getStackTrace());};
+    while(true){
+        System.out.println(m);
+        System.out.println(m1);
+        try{m1.calls();}
+        
+        catch(IOException e){System.err.println(e.getStackTrace());}
+        catch(NotBoundException nbe){System.err.println(nbe.getStackTrace());}
     }
-
+    }
 }
