@@ -28,7 +28,7 @@ public class Menu {
         }
         return opts + this.msg + " : ";
     }
-
+    
     public boolean inputValidation() throws IOException{
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         this.ans = br.readLine();

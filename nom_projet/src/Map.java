@@ -41,7 +41,11 @@ public class Map {
         String res = "";
         for(int i = 0; contenu.size() > i; i++){
             for(int j = 0; contenu.get(i).size() > j; j++){
-                res+= "x";
+                if(contenu.get(i).get(j).symbol == ''){
+                    res += " ";
+                }else{
+                    res += contenu.get(i).get(j).symbol;
+                }
             }
             res += "\n" ;
         }
