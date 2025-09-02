@@ -67,17 +67,19 @@ public class Menu {
         return true;
     }
 
-    public void calls() throws IOException, NotBoundException{
+    public boolean calls() throws IOException, NotBoundException{
         boolean isSelected = false;
         while(this.inputValidation() && !isSelected){
             isSelected = callConstruct();
             isSelected = callDestruct();
-            isSelected = callSkip();
+            if (this.ans.equalsIgnoreCase("passer")) return false;;
+                
             if(!isSelected){
                 System.out.println("Vous n'avez pas choisi une option valide, veuillez recommencer");
             }
         }
         this.ans = "";
+        return true;
     }
 
     public String getAns() {

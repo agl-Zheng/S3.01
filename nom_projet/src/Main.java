@@ -63,21 +63,23 @@ public class Main {
         Joueur joueur = new Joueur(nom);
         Map map2 = new Map(10, 10);
         Menu menu;
-        while (joueur.getArgentJ().getCount()>0 && joueur.getEauJ().getCount()>0 && joueur.getNourritureJ().getCount()>0) {
-            System.out.println(map2);
+        
+        int i=0;
+        int y=0;
+        while (joueur.getArgentJ().getCount()>0 && joueur.getEauJ().getCount()>0 && joueur.getNourritureJ().getCount()>0&&y<11) {
+            i++;
             System.out.println("map de " +joueur.getName());
             menu = new Menu("Menu principale", "Que voulez vous faire",new String[]{"Construire","Detruire","Passer"}, map2);
-           for (int i = 0; i < 3; i++){
+            boolean tour=true;
+            while(tour){
                 System.out.println(map2);
+                System.out.println("tour "+i);
                 System.out.println(menu);
-                try{menu.calls();}
-        
+                try{tour=menu.calls();}
                 catch(IOException e){System.err.println(e.getStackTrace());}
                 catch(NotBoundException nbe){System.err.println(nbe.getStackTrace());}
-                i++;
             }
-            joueur.getArgentJ().setOuttake(50);
-            joueur.getArgentJ().updateCompteur();
+            y++;
         }
     }
 }
