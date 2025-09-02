@@ -9,7 +9,7 @@ public class Ferme extends Batiment {
     private int NourritureW;
     
     public Ferme(){
-        this.name = "Ferme";
+        this.name = "ferme";
         this.description = "Un batiment pour avoir de la nourriture";
         this.costA = 6;
         this.costM = 2;
