@@ -54,6 +54,9 @@ public class Construire {
             catch(NotBoundException e){e.printStackTrace();}
             System.out.println(this.map);
         }
+        if (!stop){
+            System.out.println("vous avez construit un batiment");
+        }
         return this.map;
     }
 }
