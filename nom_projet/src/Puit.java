@@ -1,6 +1,6 @@
 package nom_projet.src;
 
-public class Puit {
+public class Puit extends Batiment{
     private String name;
     private String description;
     private int costA;

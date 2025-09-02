@@ -1,6 +1,6 @@
 package nom_projet.src;
 
-public class Banque {
+public class Banque extends Batiment{
         private String name;
     private String description;
     private int costA;
@@ -9,7 +9,7 @@ public class Banque {
     private int ArgentW;
     
     public Banque(){
-        this.name = "Ferme";
+        this.name = "Banque";
         this.description = "Un batiment pour avoir de la nourriture";
         this.costA = 6;
         this.costM = 2;
@@ -36,3 +36,4 @@ public class Banque {
     public char getSymbol() {
         return symbol;
     }
+}
