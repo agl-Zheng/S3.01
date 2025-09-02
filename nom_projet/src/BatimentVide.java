@@ -12,4 +12,20 @@ public class BatimentVide extends Batiment{
         this.name="vide";
         this.cost=0;
     }
+
+    public int getInhabitant() {
+        return inhabitant;
+    }
+
+    public char getSymbol() {
+        return symbol;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getCost() {
+        return cost;
+    }
 }

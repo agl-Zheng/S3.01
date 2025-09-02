@@ -20,4 +20,20 @@ public class Maison extends Batiment{
     public void setHabitant(int inhabitant) {
         this.inhabitant = inhabitant;
     }
+
+    public int getInhabitant() {
+        return inhabitant;
+    }
+
+    public char getSymbol() {
+        return symbol;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getCost() {
+        return cost;
+    }
 }

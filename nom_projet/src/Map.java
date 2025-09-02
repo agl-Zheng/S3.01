@@ -28,9 +28,9 @@ public class Map {
         this.nbColonne = nb;
     }
 
-    public void setCellule(String contenu, int ligne, int colonne) throws NotBoundException{
+    public void setCellule(Batiment b, int ligne, int colonne) throws NotBoundException{
         if(ligne > 0 && ligne < nbLigne && colonne > 0 && colonne < nbColonne){
-
+            this.contenu.get(colonne).set(ligne, b);
         }else{
             throw new NotBoundException("Case hors du tableau");
         }
@@ -39,12 +39,12 @@ public class Map {
     @Override
     public String toString(){
         String res = "";
-        for(int i = 0; contenu.size() > i; i++){
-            for(int j = 0; contenu.get(i).size() > j; j++){
-                if(contenu.get(i).get(j).symbol == ''){
-                    res += " ";
+        for(int i = 0; i < contenu.size(); i++){
+            for(int j = 0; j < contenu.get(i).size(); j++){
+                if(contenu.get(i).get(j).getSymbol() == ' '){
+                    res += " . ";
                 }else{
-                    res += contenu.get(i).get(j).symbol;
+                    res += " " + contenu.get(i).get(j).getSymbol() + " ";
                 }
             }
             res += "\n" ;
