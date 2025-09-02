@@ -34,5 +34,9 @@ public class BatimentVide extends Batiment{
     public String getColor() {
         return color;
     }
+
+    public void setSymbol(char symbol) {
+        this.symbol = symbol;
+    }
     
 }

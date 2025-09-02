@@ -16,8 +16,6 @@ public class testcursor {
         while (true) {
             temp.moveCurseur(lecteur);
             System.out.println(terrain);
-            System.out.print("\033[H\033[2J");
-            System.out.flush();
         }
     }
 }

@@ -16,7 +16,7 @@ public class Curseur {
         this.coo.add(0);
         this.coo.add(0);
 
-        Maison croix = new Maison();
+        BatimentVide croix = new BatimentVide();
         croix.setSymbol('X');
         this.buffer = this.map.getCellule(0, 0);
         this.map.setCellule(croix, 0, 0);
@@ -45,8 +45,13 @@ public class Curseur {
         }else{
             System.out.println("Entréen invalide");
         }
-        Maison croix = new Maison();
+        BatimentVide croix = new BatimentVide();
         croix.setSymbol('X');
         this.map.setCellule(croix, this.coo.get(0), this.coo.get(1));
+    }
+
+    public ArrayList<Integer> getCooCurseur() throws NotBoundException{
+        this.map.setCellule(buffer,this.coo.get(0) , this.coo.get(1));
+        return this.coo;
     }
 }
