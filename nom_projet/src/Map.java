@@ -6,17 +6,17 @@ import java.util.ArrayList;
 public class Map {
     private int nbLigne;
     private int nbColonne;
-    private ArrayList<ArrayList<String>> contenu; //TODO: Temporaire à remplacer par ArrayList<ArrayList<Batiment>>
+    private ArrayList<ArrayList<Batiment>> contenu; //TODO: Temporaire à remplacer par ArrayList<ArrayList<Batiment>>
 
     public Map(int nbLigne, int nbColonne){
         this.nbLigne = nbLigne;
         this.nbColonne = nbColonne;
-        this.contenu = new ArrayList<ArrayList<String>>();
+        this.contenu = new ArrayList<ArrayList<Batiment>>();
         // Initialisation des lignes
         for (int i = 0; i < nbLigne; i++) {
-            this.contenu.add(new ArrayList<String>());
+            this.contenu.add(new ArrayList<Batiment>());
             for (int j = 0; j < nbColonne; j++) {
-                this.contenu.get(i).add("");
+                this.contenu.get(i).add(new BatimentVide());
             }
         }
     }

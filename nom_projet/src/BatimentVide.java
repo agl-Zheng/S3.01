@@ -1,6 +1,6 @@
 package nom_projet.src;
 
-public class BatimentVide {
+public class BatimentVide extends Batiment{
     private int inhabitant;
     private char symbol;
     private String name;
