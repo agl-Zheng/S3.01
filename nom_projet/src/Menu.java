@@ -50,10 +50,27 @@ public class Menu {
         return false;
     }
 
-    public void callConstruct() throws IOException{
-        if (this.inputValidation() && this.ans.equalsIgnoreCase("construire")) new Construire(map);
+    private void callConstruct(){
+        if (this.ans.equalsIgnoreCase("construire")) new Construire(map);
     }
     
+    private void callDestruct(){
+        if (this.ans.equalsIgnoreCase("detruire")) new Detruire();
+    }
+
+    private void callSkip(){
+        if (this.ans.equalsIgnoreCase("passer")) new Passer();
+    }
+
+    public void calls() throws IOException{
+        if(this.inputValidation()){
+            callConstruct();
+            callDestruct();
+            callSkip();
+            System.out.println("Vous n'avez pas choisi une option valide, veuillez recommencer");
+        }
+    }
+
     public String getAns() {
         return ans;
     }

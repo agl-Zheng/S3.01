@@ -16,7 +16,7 @@ public class Map {
         for (int i = 0; i < nbLigne; i++) {
             this.contenu.add(new ArrayList<Batiment>());
             for (int j = 0; j < nbColonne; j++) {
-                Maison caseVide = new Maison();
+                BatimentVide caseVide = new BatimentVide();
                 caseVide.setSymbol('.');
                 this.contenu.get(i).add(caseVide);
             }
