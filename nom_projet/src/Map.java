@@ -1,9 +1,7 @@
-package src ;
+package nom_projet.src ;
+
 import java.rmi.NotBoundException;
 import java.util.ArrayList;
-
-import java.util.ArrayList;
-
 
 public class Map {
     private int nbLigne;

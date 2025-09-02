@@ -1,23 +1,23 @@
 package nom_projet.src;
 
-public class Maison {
-    private int habitant;
-    private char symbole;
-    private String nom;
-    private int cout;
+public class Maison extends Batiment{
+    private int inhabitant;
+    private char symbol;
+    private String name;
+    private int cost;
 
     public Maison() {
-        this.habitant = 4;
-        this.symbole = 'm';
-        this.nom="maison";
-        this.cout=4;
+        this.inhabitant = 4;
+        this.symbol = 'm';
+        this.name="maison";
+        this.cost=4;
     }
 
     public int getHabitant() {
-        return habitant;
+        return inhabitant;
     }
 
-    public void setHabitant(int habitant) {
-        this.habitant = habitant;
+    public void setHabitant(int inhabitant) {
+        this.inhabitant = inhabitant;
     }
 }
