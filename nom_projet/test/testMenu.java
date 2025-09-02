@@ -14,14 +14,13 @@ public static void main(String[] args) {
     Menu m1 = new Menu("Principal", "Que voulez-vous faire?", new String[]{"Construire", "Detruire"}, m);
     
     //Affichage
-    
-    System.out.println(m);
-    System.out.println(m1);
-    
-    try{m1.calls();}
-    catch(IOException e){System.err.println(e.getStackTrace());}
-    catch(NotBoundException nbe){System.err.println(nbe.getStackTrace());}
+    while(true){
+        System.out.println(m);
+        System.out.println(m1);
+        try{m1.calls();}
+        
+        catch(IOException e){System.err.println(e.getStackTrace());}
+        catch(NotBoundException nbe){System.err.println(nbe.getStackTrace());}
     }
-
-
+    }
 }

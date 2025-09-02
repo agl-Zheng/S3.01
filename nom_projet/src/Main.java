@@ -2,11 +2,10 @@ package nom_projet.src;
 
 import java.io.IOException;
 import java.rmi.NotBoundException;
-import java.util.jar.Attributes.Name;
 
 public class Main {
 
-    public static void main(String[] args) {   
+    public static void main(String[] args) throws NotBoundException {   
 
         // Argent A = new Argent();
         // Eau E = new Eau();

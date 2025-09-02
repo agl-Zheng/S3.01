@@ -50,7 +50,6 @@ public class Construire {
             l = new Location(ans, map);
             stop = ans.equalsIgnoreCase("xx");  
             }while(!l.convert() && !stop);
-            br.close();
             try{this.map.setCellule(this.parseBatiment(battype), l.getX(), l.getY());}
             catch(NotBoundException e){e.printStackTrace();}
             System.out.println(this.map);
