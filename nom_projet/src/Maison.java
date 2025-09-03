@@ -20,26 +20,43 @@ public class Maison extends Batiment{
     }
 
     public int getHabitant() {
-        return inhabitant;
+        return this.inhabitant;
     }
 
     public int getInhabitant() {
-        return inhabitant;
+        return this.inhabitant;
     }
 
     public char getSymbol() {
-        return symbol;
+        return this.symbol;
     }
 
     public String getName() {
-        return name;
+        return this.name;
     }
 
     public int getCostA() {
-        return costA;
+        return this.costA;
+    }
+
+    public int getCostM(){
+        return this.costM;
     }
 
     public void applySpecificRule(Joueur j){
-        if (this.capacity > this.inhabitant && )
+        if (this.capacity > this.inhabitant && !this.intakeIncreased){
+            j.getPopJ().increaseIntake(1);
+            j.getNourritureJ().increaseOuttake(1);
+            j.getEauJ().increaseOuttake(1);
+            this.inhabitant ++;
+            intakeIncreased = true;
+        }else if(this.capacity == this.inhabitant){
+            j.getPopJ().decreaseIntake(1);
+            intakeIncreased = false;
+        }else{
+            this.inhabitant++;
+            j.getNourritureJ().increaseOuttake(1);
+            j.getEauJ().increaseOuttake(1);
+        }
     }
 }

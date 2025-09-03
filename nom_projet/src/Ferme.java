@@ -7,6 +7,7 @@ public class Ferme extends Batiment {
     private int costM;
     private char symbol;
     private int NourritureW;
+    private boolean IncreasedIntake;
     
     public Ferme(){
         this.name = "ferme";
@@ -15,6 +16,7 @@ public class Ferme extends Batiment {
         this.costM = 2;
         this.symbol = 'F';
         this.NourritureW = 3;
+        this.IncreasedIntake = false;
     }
 
     public String getName() {
@@ -39,6 +41,13 @@ public class Ferme extends Batiment {
 
     public int getNourritureW() {
         return NourritureW;
+    }
+
+    public void applySpecificRule(Joueur j){
+        if(!this.IncreasedIntake){
+            j.getNourritureJ().increaseIntake(this.NourritureW);
+            this.IncreasedIntake = true;
+        }
     }
     
 }
