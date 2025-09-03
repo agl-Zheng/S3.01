@@ -23,7 +23,7 @@ public class Curseur {
         this.map.setCellule(croix, 0, 0);
     }
 
-    public boolean moveCurseur(BufferedReader lecteur) throws NotBoundException, IOException{
+    public boolean moveCurseur(BufferedReader lecteur, boolean isBuilding, boolean quit) throws NotBoundException, IOException, InterruptedException{
         this.map.setCellule(buffer,this.coo.get(0) , this.coo.get(1));
         String entree = lecteur.readLine();
         if(entree.length()==1){
@@ -40,7 +40,20 @@ public class Curseur {
             else if(direction == 'z' && this.coo.get(1) > 0){
                 this.coo.set(1, this.coo.get(1)- 1);
             }else if(direction == 'v'){
-                this.map.setCellule(buffer,this.coo.get(0) , this.coo.get(1));
+                if (isBuilding && !(map.getCellule(this.coo.get(1), this.coo.get(0)) instanceof BatimentVide)){
+                    Toolbox.clearScreen();
+                    Toolbox.print("Il y a déjà un bâtiment ici");
+                    Thread.sleep(1000);
+                }else if (!isBuilding && (map.getCellule(this.coo.get(1), this.coo.get(0)) instanceof BatimentVide)){
+                    Toolbox.clearScreen();
+                    Toolbox.print("Il n'y a rien à détruire ici");
+                    Thread.sleep(1000);
+                }else{
+                    this.map.setCellule(buffer,this.coo.get(0) , this.coo.get(1));
+                    quit = false;
+                    return false;
+                }
+            }else if(direction == 'x'){
                 return false;
             }
             else{

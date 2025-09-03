@@ -25,7 +25,7 @@ public class Menu {
         this.ans = "";
         this.map = map;
     }
-
+    
     public Menu(String label, String msg, ArrayList<String> options, Map map){
         this.label = label;
         this.msg = msg;
@@ -52,13 +52,15 @@ public class Menu {
         return false;
     }
 
-    private boolean callConstruct(Joueur j) throws IOException, NotBoundException{
-        if (this.ans.equalsIgnoreCase("construire")) new Construire(map).build(j);
+    private boolean callConstruct(Joueur j) throws IOException, NotBoundException, InterruptedException{
+        Construire c = new Construire(map);
+        if (this.ans.equalsIgnoreCase("construire")) c.build(j);
         return true;
     }
     
-    private boolean callDestruct(Joueur j) throws IOException, NotBoundException{
-        if (this.ans.equalsIgnoreCase("detruire")) new Detruire(map).destruct(j);
+    private boolean callDestruct(Joueur j) throws IOException, NotBoundException, InterruptedException{
+        Detruire d = new Detruire(map);
+        if (this.ans.equalsIgnoreCase("detruire")) d.destruct(j);
         return true;
     }
 
@@ -77,7 +79,7 @@ public class Menu {
     }
     
 
-    public boolean calls(Joueur j) throws IOException, NotBoundException{
+    public boolean calls(Joueur j) throws IOException, NotBoundException, InterruptedException{
         boolean isSelected = false;
         boolean valideInput  = this.inputValidation();
         if(valideInput && !isSelected){
