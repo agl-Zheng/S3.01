@@ -29,7 +29,7 @@ Nous nous sommes éparpillés, nous avons voulu trop faire et avons sous-estimé
 * Qu'est-ce qui s'est parfaitement bien passé pendant le sprint
   Notre communication a été bonne, malgré nos erreurs.
 * Qu’est-ce qui m'a irrité ? dérangé ?
-  Nous avons manqué de lucidité sur le temps qu’allaient nous prendre nos fonctionnalités et pas assez divisé les tâches.
+  Les problèmes avec git.
 
 ### PDCA
 
