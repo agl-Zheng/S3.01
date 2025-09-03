@@ -2,6 +2,8 @@ package nom_projet.test;
 
 import java.util.List;
 
+
+
 import nom_projet.src.Toolbox;
 
 public class testToolbox {
@@ -9,17 +11,22 @@ public class testToolbox {
         // CSV print
         try {   
             List<String[]> data = Toolbox.readCSV("./nom_projet/test/abc.csv"); // retourne list data
+            Toolbox.afficherAscii("./nom_projet/rsc/logo.txt");
             
-            String[] prem = data.get(0);
-            for (String value : prem) {
+        for (String[] row : data) {
+            for (String value : row) {
                 System.out.print(value + " ");
             }
             System.out.println();
+        }
 
         } catch (java.io.IOException e) {
-            System.out.println("=========== ERREUR SCANNER ============");
+            System.out.println("=======================");
             e.printStackTrace();
         }
     }
+
+
+
 
 }

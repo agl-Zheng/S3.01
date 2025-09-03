@@ -17,7 +17,7 @@ public class Intro {
             try {
                 intro = Toolbox.readCSV("nom_projet/rsc/intro.csv");
                 if (!intro.isEmpty()) {
-                   Toolbox.print(Arrays.toString(intro.get(0)) + Couleurs.ANSI_BLUE);
+                   Toolbox.print(Arrays.toString(intro.get(0)) + Toolbox.ANSI_BLUE);
                 } else {
                     print("Erreur, intro vide :(");
                 }
@@ -28,7 +28,7 @@ public class Intro {
                     System.out.println("");
                     
                 }
-               System.out.println(Couleurs.ANSI_RESET);
+               System.out.println(Toolbox.ANSI_RESET);
             } catch (IOException e){
                 System.out.println("Erreur intro.java lecture csv" + e.getMessage());
                 intro = Collections.emptyList();
@@ -60,9 +60,12 @@ public class Intro {
                     System.out.println("Choix invalide.");
                 }
             } catch (Exception e) {
-                System.out.println("choix non valide");
+                System.out.println("exception");
             }
     }
+
+            
+
 
             public void print(String text) {
             for (char c : text.toCharArray()) {

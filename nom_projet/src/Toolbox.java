@@ -1,11 +1,22 @@
 package nom_projet.src;
 
+import java.util.List;
+
 public class Toolbox {
+
+   public static final String ANSI_RESET = "\u001b[0m";
+   public static final String ANSI_RED = "\u001b[31m";
+   public static final String ANSI_GREEN = "\u001b[32m";
+   public static final String ANSI_YELLOW = "\u001b[33m";
+   public static final String ANSI_BLUE = "\u001b[34m";
+   public static final String ANSI_PURPLE = "\u001b[35m";
+   public static final String ANSI_CYAN = "\u001b[36m";
+   public static final String ANSI_WHITE = "\u001b[37m";
 
 
     //scanner pour read csv et mettre dans list, readCSV(mettre depuis groupe-12 chemin vers csv) utiliser délimiteurs ';' 
-    public static java.util.List<String[]> readCSV(String filePath) throws java.io.IOException {
-        java.util.List<String[]> data = new java.util.ArrayList<>();
+    public static List<String[]> readCSV(String filePath) throws java.io.IOException {
+        List<String[]> data = new java.util.ArrayList<>();
 
         try (java.util.Scanner scanner = new java.util.Scanner(new java.io.File(filePath))) {
             while (scanner.hasNextLine()) {
@@ -17,6 +28,28 @@ public class Toolbox {
         return data;
     }
 
+
+
+    public static void afficherAscii(String pathfile){
+        try {
+            List<String[]> data = readCSV(pathfile);
+            
+             for (String[] row : data) {
+            for (String value : row) {
+                System.out.print(value + " ");
+            }
+            System.out.println();
+        }
+
+        } catch (java.io.IOException e) {
+            System.out.println("=======================");
+            e.printStackTrace();
+        }
+}
+    
+
+
+
         public static void print(String text) {
             for (char c : text.toCharArray()) {
                 System.out.print(c);
@@ -27,6 +60,11 @@ public class Toolbox {
                 }
             }
             System.out.println();
+        }
+
+        public static void clearScreen() {
+            System.out.print("\033[H\033[2J");
+            System.out.flush();
         }
 
 
