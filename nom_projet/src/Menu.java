@@ -62,13 +62,22 @@ public class Menu {
         return true;
     }
 
+    private boolean callSauvegarde(Joueur j) throws IOException, NotBoundException{
+        if (this.ans.equalsIgnoreCase("sauvegarder")){
+            Sauvegarde save = new Sauvegarde(map, j);
+            save.sauvegardePartie();
+        }
+        return true;
+    }
+
     public boolean calls(Joueur j) throws IOException, NotBoundException{
         boolean isSelected = false;
         boolean valideInput  = this.inputValidation();
         if(valideInput && !isSelected){
             isSelected = callConstruct(j);
             isSelected = callDestruct();
-            if (this.ans.equalsIgnoreCase("passer")) return false;;
+            isSelected = callSauvegarde(j);
+            if (this.ans.equalsIgnoreCase("passer")) return false;
                 
             if(!isSelected){
                 System.out.println("Vous n'avez pas choisi une option valide, veuillez recommencer");
