@@ -10,15 +10,15 @@ public class Joueur {
 
     public Joueur (String name){
         this.name = name;
-        argentJ = new Argent();
-        eauJ = new Eau();
-        matJ = new Materiaux();
-        nourritureJ = new Nourriture();
-        popJ = new Population();
+        this.argentJ = new Argent();
+        this.eauJ = new Eau();
+        this.matJ = new Materiaux();
+        this.nourritureJ = new Nourriture();
+        this.popJ = new Population();
     }
 
     public String getName() {
-        return name;
+        return this.name;
     }
 
     public void setName(String name) {
@@ -26,23 +26,23 @@ public class Joueur {
     }
 
     public Argent getArgentJ() {
-        return argentJ;
+        return this.argentJ;
     }
 
     public Eau getEauJ() {
-        return eauJ;
+        return this.eauJ;
     }
 
     public Materiaux getMatJ() {
-        return matJ;
+        return this.matJ;
     }
 
     public Nourriture getNourritureJ() {
-        return nourritureJ;
+        return this.nourritureJ;
     }
 
     public Population getPopJ() {
-        return popJ;
+        return this.popJ;
     }
 
     public String toString(){

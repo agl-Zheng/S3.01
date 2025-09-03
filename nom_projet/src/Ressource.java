@@ -10,7 +10,7 @@ public abstract class Ressource {
         return this.count + "/" + this.max + " (" + this.sign() + (this.intake - this.outtake) + ")";
     }
     protected char sign(){
-        if (this.intake - this.outtake < 0) return '-';
+        if (this.intake - this.outtake <= 0) return ' ';
         return '+';
     }
 
