@@ -47,6 +47,7 @@ public class Construire {
             BufferedReader lecteur;
             boolean actif = true;
             ArrayList<Integer> cooConstru = new ArrayList<>();
+            Batiment tempb = new BatimentVide();
             while (actif) {
                 Toolbox.clearScreen();
                 System.out.println(map);
@@ -54,7 +55,11 @@ public class Construire {
                 actif = temp.moveCurseur(lecteur);
                 cooConstru = temp.getCooCurseur();
                 System.out.println(map);
-
+                tempb = map.getCellule(cooConstru.get(1) , cooConstru.get(0));
+                if (!(tempb instanceof BatimentVide)){
+                    System.out.println("Il y a déjà un batiment ici");
+                    actif = true;
+                }
             }
             Batiment b = this.parseBatiment(battype);
             try{this.map.setCellule(b, cooConstru.get(0), cooConstru.get(1));}

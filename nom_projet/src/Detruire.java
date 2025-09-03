@@ -24,6 +24,7 @@ public class Detruire {
         BufferedReader lecteur;
         boolean actif = true;
         ArrayList<Integer> cooConstru = new ArrayList<>();
+        Batiment b = new BatimentVide();
         while (actif) {
             Toolbox.clearScreen();
             System.out.println(map);
@@ -31,8 +32,12 @@ public class Detruire {
             actif = temp.moveCurseur(lecteur);
             cooConstru = temp.getCooCurseur();
             System.out.println(map);
+            b = map.getCellule(cooConstru.get(1), cooConstru.get(0));
+            if (b instanceof BatimentVide){
+                System.out.println("Il n'y a rien à détruire ici");
+                actif = true;
+            }
         }
-        Batiment b = map.getCellule(cooConstru.get(1), cooConstru.get(0));
         try{this.map.setCellule(new BatimentVide(), cooConstru.get(0), cooConstru.get(1));}
         catch(NotBoundException e){e.printStackTrace();}
         b.disableSpecificRule(j);

@@ -7,3 +7,7 @@
 # PACKAGES 
 *.zip
 *.tar.gz
+
+# SAUVEGARDES
+*.terrain.csv
+*.joueur.csv
