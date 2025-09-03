@@ -44,15 +44,16 @@ public class Curseur {
                 return false;
             }
             else{
-                System.out.println("Entréen invalide");
+                Toolbox.messageEntreeInv();
             }
             this.buffer = this.map.getCellule(this.coo.get(1), this.coo.get(0));
         }else{
-            System.out.println("Entréen invalide");
+            Toolbox.messageEntreeInv();
         }
         BatimentVide croix = new BatimentVide();
         croix.setSymbol("⭕");
         this.map.setCellule(croix, this.coo.get(0), this.coo.get(1));
+        
         return true;
     }
 

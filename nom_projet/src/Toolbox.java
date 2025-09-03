@@ -109,4 +109,14 @@ public class Toolbox {
             }
             return new BatimentVide();
         }
+        public static void messageEntreeInv(){
+            Toolbox.clearScreen();
+            System.out.println("Entrée invalide");
+            try{
+                Thread.sleep(1000);  
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        }
+        
 }
