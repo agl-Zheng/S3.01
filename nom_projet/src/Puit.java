@@ -6,7 +6,8 @@ public class Puit extends Batiment{
     private int costA;
     private int costM;
     private char symbol;
-    private int NourritureW;
+    private int EauW;
+    private boolean IncreasedIntake;
     
     public Puit(){
         this.name = "puit";
@@ -14,7 +15,8 @@ public class Puit extends Batiment{
         this.costA = 5;
         this.costM = 4;
         this.symbol = 'P';
-        this.NourritureW = 2;
+        this.EauW = 2;
+        this.IncreasedIntake = false;
     }
 
     public String getName() {
@@ -37,9 +39,17 @@ public class Puit extends Batiment{
         return symbol;
     }
 
-    public int getNourritureW() {
-        return NourritureW;
+    public int getEauW() {
+        return EauW;
     }
 
     
+    public void applySpecificRule(Joueur j){
+        if(!this.IncreasedIntake){
+        j.getArgentJ().increaseIntake(this.EauW);
+        this.IncreasedIntake = true;
+        
+    }
+    }
+
 }

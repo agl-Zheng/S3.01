@@ -9,6 +9,7 @@ public class Scierie extends Batiment{
     private int costM;
     private char symbol;
     private int MatW;
+    private boolean IncreasedIntake;
     
     public Scierie(){
         this.name = "scierie";
@@ -17,6 +18,7 @@ public class Scierie extends Batiment{
         this.costM = 5;
         this.symbol = 'S';
         this.MatW = 2;
+        this.IncreasedIntake = false;
     }
     
     
@@ -59,4 +61,12 @@ public class Scierie extends Batiment{
         return symbol + " - "+ name.toUpperCase() + " - " + costA + " PO \n" + costM +"Mat \n description";
     }
 
+
+    public void applySpecificRule(Joueur j){
+        if(!this.IncreasedIntake){
+        j.getArgentJ().increaseIntake(this.MatW);
+        this.IncreasedIntake = true;
+        
+    }
+    }
 }

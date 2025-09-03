@@ -38,5 +38,10 @@ public class BatimentVide extends Batiment{
     public void setSymbol(char symbol) {
         this.symbol = symbol;
     }
+
+        public void applySpecificRule(Joueur j){
+            return;
+        }
+
     
 }

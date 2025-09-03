@@ -7,6 +7,7 @@ public class Banque extends Batiment{
     private int costM;
     private char symbol;
     private int ArgentW;
+    private boolean IncreasedIntake;
     
     public Banque(){
         this.name = "banque";
@@ -15,6 +16,7 @@ public class Banque extends Batiment{
         this.costM = 2;
         this.symbol = 'B';
         this.ArgentW = 3;
+        this.IncreasedIntake = false;
     }
 
     public String getName() {
@@ -35,5 +37,13 @@ public class Banque extends Batiment{
 
     public char getSymbol() {
         return symbol;
+    }
+
+    public void applySpecificRule(Joueur j){
+        if(!this.IncreasedIntake){
+        j.getArgentJ().increaseIntake(this.ArgentW);
+        this.IncreasedIntake = true;
+        
+    }
     }
 }
