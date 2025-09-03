@@ -54,7 +54,7 @@ public class Toolbox {
             for (char c : text.toCharArray()) {
                 System.out.print(c);
                 try {
-                    Thread.sleep(50);
+                    Thread.sleep(10);
                 } catch (InterruptedException e) {
                     Thread.currentThread().interrupt();
                 }
