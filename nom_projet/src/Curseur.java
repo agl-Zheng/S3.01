@@ -18,7 +18,7 @@ public class Curseur {
         this.coo.add(0);
 
         BatimentVide croix = new BatimentVide();
-        croix.setSymbol(" X");
+        croix.setSymbol("⭕");
         this.buffer = this.map.getCellule(0, 0);
         this.map.setCellule(croix, 0, 0);
     }
@@ -51,7 +51,7 @@ public class Curseur {
             System.out.println("Entréen invalide");
         }
         BatimentVide croix = new BatimentVide();
-        croix.setSymbol(" X");
+        croix.setSymbol("⭕");
         this.map.setCellule(croix, this.coo.get(0), this.coo.get(1));
         return true;
     }

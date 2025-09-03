@@ -14,7 +14,7 @@ public class Banque extends Batiment{
         this.description = "Un batiment pour avoir de l'argent";
         this.costA = 6;
         this.costM = 2;
-        this.symbol = "🏦";
+        this.symbol = " 🏦";
         this.ArgentW = 3;
         this.IncreasedIntake = false;
     }

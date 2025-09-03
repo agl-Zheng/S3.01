@@ -14,7 +14,7 @@ public class Puit extends Batiment{
         this.description = "Un batiment pour avoir de l'eau";
         this.costA = 5;
         this.costM = 4;
-        this.symbol = " 🕳️ ";
+        this.symbol = " 🕳️";
         this.EauW = 2;
         this.IncreasedIntake = false;
     }

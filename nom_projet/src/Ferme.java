@@ -14,7 +14,7 @@ public class Ferme extends Batiment {
         this.description = "Un batiment pour avoir de la nourriture";
         this.costA = 6;
         this.costM = 2;
-        this.symbol = "🚜";
+        this.symbol = " 🚜";
         this.NourritureW = 3;
         this.IncreasedIntake = false;
     }

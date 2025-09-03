@@ -16,7 +16,7 @@ public class Scierie extends Batiment{
         this.description = "Un batiment pour avoir des Materiaux de construction";
         this.costA = 10;
         this.costM = 5;
-        this.symbol = "🪚";
+        this.symbol = " 🪚";
         this.MatW = 2;
         this.IncreasedIntake = false;
     }
