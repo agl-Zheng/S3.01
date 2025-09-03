@@ -17,4 +17,8 @@ public class Argent extends Ressource{
     public String toString(){
         return "💲 " + super.toString();
     }
+
+    public void spend(int value){
+        this.count -= value;
+    }
 }

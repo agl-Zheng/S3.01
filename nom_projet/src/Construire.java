@@ -35,7 +35,7 @@ public class Construire {
         return new BatimentVide();
     }
 
-    public Map build() throws IOException, NotBoundException{
+    public Map build(Joueur j) throws IOException, NotBoundException{
         String ans = "";
         String battype = "";
         Location l = new Location("", map);
@@ -45,20 +45,25 @@ public class Construire {
             battype = this.menu.getAns();
             System.out.println("Où voulez-vous construire : ");
 
-                Curseur temp = new Curseur(map);
+            Curseur temp = new Curseur(map);
+            System.out.println(map);
+            BufferedReader lecteur;
+            boolean actif = true;
+            ArrayList<Integer> cooConstru = new ArrayList<>();
+            while (actif) {
+                lecteur = new BufferedReader(new InputStreamReader(System.in));
+                actif = temp.moveCurseur(lecteur);
+                cooConstru = temp.getCooCurseur();
                 System.out.println(map);
-                BufferedReader lecteur;
-                boolean actif = true;
-                ArrayList<Integer> cooConstru = new ArrayList<>();
-                while (actif) {
-                    lecteur = new BufferedReader(new InputStreamReader(System.in));
-                    actif = temp.moveCurseur(lecteur);
-                    cooConstru = temp.getCooCurseur();
-                    System.out.println(map);
-                }
-
-            try{this.map.setCellule(this.parseBatiment(battype), cooConstru.get(0), cooConstru.get(1));}
+            }
+            Batiment b = this.parseBatiment(battype);
+            try{this.map.setCellule(b, cooConstru.get(0), cooConstru.get(1));}
             catch(NotBoundException e){e.printStackTrace();}
+
+            j.getArgentJ().spend(b.getMoney());
+            j.getMatJ().spend(b.getMaterial());
+            b.applySpecificRule(j);
+
             System.out.println(this.map);
         }
         return this.map;
