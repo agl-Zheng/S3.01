@@ -26,7 +26,7 @@ public class Main {
         while (joueur.getArgentJ().getCount()>0 && joueur.getEauJ().getCount()>0 && joueur.getNourritureJ().getCount()>0&&y<11) {
             Toolbox.clearScreen();
             i++;
-            menu = new Menu("Menu principal", "Que voulez vous faire",new String[]{"Construire","Detruire","Passer","Sauvegarder"}, map2);
+            menu = new Menu("Menu principal", "Que voulez vous faire",new String[]{"Construire","Detruire","Passer","Sauvegarder","Quitter"}, map2);
             boolean tour=true;
             while(tour){
                 Toolbox.clearScreen();
@@ -38,6 +38,10 @@ public class Main {
                 try{tour=menu.calls(joueur);}
                 catch(IOException e){System.err.println(e.getStackTrace());}
                 catch(NotBoundException nbe){System.err.println(nbe.getStackTrace());}
+            }
+            if(i>3){
+                
+                } 
             }
             joueur.getArgentJ().updateCompteur();
             joueur.getEauJ().updateCompteur();
