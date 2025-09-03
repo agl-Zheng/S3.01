@@ -3,8 +3,9 @@ package nom_projet.src;
 public class Population extends Ressource{
 
     public Population(){
+        super.name = "population";
         this.count = 1;
-        this.max = 100;
+        this.max = 1;
         this.intake = 0;
         this.outtake = 0;
     }

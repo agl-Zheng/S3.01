@@ -14,7 +14,7 @@ public class Construire {
 
     public Construire(Map map){
         this.map = map;
-        this.batiments = new Batiment[]{new Maison(), new Banque(), new Puit(), new Ferme(), new Scierie()};
+        this.batiments = new Batiment[]{new Maison(), new Banque(), new Puit(), new Ferme(), new Scierie(), new Depot()};
         this.batimentsNames = new ArrayList<>();
         for (int i = 0; i < this.batiments.length; i++){
             this.batimentsNames.add(this.batiments[i].getName());

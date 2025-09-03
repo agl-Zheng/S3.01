@@ -24,6 +24,7 @@ public class Maison extends Batiment{
             j.getPopJ().increaseIntake(1);
             j.getNourritureJ().increaseOuttake(1);
             j.getEauJ().increaseOuttake(1);
+            j.getPopJ().setMax(j.getPopJ().getMax() + capacity);
             this.inhabitant ++;
             intakeIncreased = true;
         }else if(this.capacity == this.inhabitant){
@@ -34,5 +35,16 @@ public class Maison extends Batiment{
             j.getNourritureJ().increaseOuttake(1);
             j.getEauJ().increaseOuttake(1);
         }
+    }
+
+    public void disableSpecificRule(Joueur j){
+        if (this.intakeIncreased){
+            j.getPopJ().decreaseIntake(1);
+            intakeIncreased = false;
+        }
+        j.getNourritureJ().decreaseOuttake(this.getInhabitant());
+        j.getEauJ().decreaseOuttake(this.getInhabitant());
+        j.getPopJ().setMax(j.getPopJ().getMax() - capacity);
+        j.getPopJ().spend(this.getInhabitant());
     }
 }

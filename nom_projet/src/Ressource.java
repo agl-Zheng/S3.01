@@ -1,10 +1,15 @@
 package nom_projet.src;
 
 public abstract class Ressource {
+    protected String name;
     protected int count;
     protected int max;
     protected int intake;
     protected int outtake;
+
+    public String getName(){
+        return this.name;
+    }
 
     public String toString(){
         return this.count + "/" + this.max + " (" + this.sign() + (this.intake - this.outtake) + ")";

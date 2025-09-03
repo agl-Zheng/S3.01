@@ -3,16 +3,16 @@ package nom_projet.src;
 public class Argent extends Ressource{
 
     public Argent() {
-        super.count = 50;
-        super.max = 100;
+        super.name = "argent";
+        super.count = 25;
+        super.max = 50;
         super.intake = 0;
         super.outtake = 0;
     }
-    
 
-        public  void setMax(int val){
-            this.max=+val;
-        }
+    public  void setMax(int val){
+        this.max=+val;
+    }
     
     @Override
     public String toString(){

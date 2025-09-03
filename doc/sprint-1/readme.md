@@ -6,7 +6,7 @@ Scrum Master : Emile CAMARD
 
 ### Ce que nous avons fait durant ce sprint
 
-Le menu de base
+Le menu de base.
 
 ### Ce que nous allons faire durant le prochain sprint
 
@@ -19,18 +19,17 @@ Nous comptons réaliser les fonctionnalités de base que nous n’avons pas eu l
 Nous nous sommes éparpillés, nous avons voulu trop faire et avons sous-estimé certaines tâches.
 
 * Qu'est-ce qui s'est parfaitement bien passé pendant le sprint
-  Notre communication a été bonne, malgré nos erreurs.
+    - Notre communication a été bonne, malgré nos erreurs.
 * Qu’est-ce qui m'a irrité ? dérangé ?
-  Nous avons manqué de lucidité sur le temps qu’allaient nous prendre nos fonctionnalités et pas assez divisé les tâches.
+    - Nous avons manqué de lucidité sur le temps qu’allaient nous prendre nos fonctionnalités et pas assez divisé les tâches.
 
 ### PDCA
 
 * Quel sujet souhaitons-nous améliorer ? (1 seul)
-  Nous devons réussir à travailler de manière plus efficace et mieux répartir les tâches
+    - Nous devons réussir à travailler de manière plus efficace et mieux répartir les tâches.
 * Comment améliorer (3 options recommandées)
-
-- Nous devons réfléchir à faire des tâches plus efficaces, en diviser certaines.
-- Nous devons nous concentrer sur l’essentiel et éviter de trop nous éparpiller.
+    - Nous devons réfléchir à faire des tâches plus efficaces, en diviser certaines.
+    - Nous devons nous concentrer sur l’essentiel et éviter de trop nous éparpiller.
 
 * Quelle action mettons-nous en place sur le prochain sprint
-  Nous allons réfléchir à quelles tâches sont essentielles au projet pour nous concentrer dessus.
+  -  Nous allons réfléchir à quelles tâches sont essentielles au projet pour nous concentrer dessus.

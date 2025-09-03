@@ -3,6 +3,8 @@ package nom_projet.src;
 import java.io.IOException;
 import java.rmi.NotBoundException;
 
+import nom_projet.test.testToolbox;
+
 public class Main {
 
     public static void main(String[] args) throws NotBoundException, InterruptedException, IOException {  
@@ -44,6 +46,12 @@ public class Main {
             joueur.getPopJ().updateCompteur();
             y++;
         }
+        String res = "";
+        for (Ressource r : joueur.getRessources()){
+            if (r.count < 0) res = r.getClass() + "";
+        }
+        Toolbox.print("-----------------------------------------------------------------------");
+        Toolbox.print("Vous n'avez plus assez de : " + res);
         Toolbox.print("Fin de partie :) Merci d'avoir joué !!");
     }
 }

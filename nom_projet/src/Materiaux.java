@@ -3,8 +3,9 @@ package nom_projet.src;
 public class Materiaux extends Ressource{
 
     public Materiaux() {
-        super.count = 100;
-        super.max = 100;
+        super.name = "materiau";
+        super.count = 25;
+        super.max = 50;
         super.intake = 0;
         super.outtake = 0;
     }

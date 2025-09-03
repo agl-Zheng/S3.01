@@ -43,5 +43,10 @@ public class BatimentVide extends Batiment{
             return;
         }
 
+        @Override
+        public void disableSpecificRule(Joueur j) {
+            return;
+        }
+
     
 }
