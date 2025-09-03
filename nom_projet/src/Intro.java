@@ -7,9 +7,9 @@ import java.util.List;
 
 public class Intro {
     //Classe qui "libère le main"
-        List<String[]> intro;
-        public String nomUser = "Carle";
-        public void lancerIntro(){
+        static List<String[]> intro;
+        public static String nomUser = "Carle";
+        public static void lancerIntro(){
             
             Toolbox.clearScreen();
             
@@ -18,7 +18,7 @@ public class Intro {
                 if (!intro.isEmpty()) {
                    Toolbox.print(Arrays.toString(intro.get(0)) + Toolbox.ANSI_BLUE);
                 } else {
-                    print("Erreur, intro vide :(");
+                    Toolbox.print("Erreur, intro vide :(");
                 }
 
                 for(int i = 1 ; i < 4 ; i++){
@@ -45,7 +45,7 @@ public class Intro {
                 nomUser = " " + reader.readLine() + " ";
                 Toolbox.print("Bienvenue " + nomUser +" :)");
                 } else if (choix == 2) { 
-                    print("Pas encore implémenté");
+                    Toolbox.print("Pas encore implémenté");
                 } else if (choix == 3) {
                     //Main.fini=true;
                     System.out.println("Au revoir ! :)");
@@ -62,20 +62,5 @@ public class Intro {
                 System.out.println("exception");
             }
     }
-
-            
-
-
-            public void print(String text) {
-            for (char c : text.toCharArray()) {
-                System.out.print(c);
-                try {
-                    Thread.sleep(50);
-                } catch (InterruptedException e) {
-                    Thread.currentThread().interrupt();
-                }
-            }
-            System.out.println();
-        }
 
 }
