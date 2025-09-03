@@ -31,7 +31,9 @@ public class Detruire {
             Toolbox.clearScreen();
             System.out.println(map);
             lecteur = new BufferedReader(new InputStreamReader(System.in));
-            actif = temp.moveCurseur(lecteur, false, quit);
+            boolean[] tab = temp.moveCurseur(lecteur, false, quit);
+            actif = tab[0];
+            quit = tab[1];
             cooConstru = temp.getCooCurseur();
             System.out.println(map);
             b = map.getCellule(cooConstru.get(1), cooConstru.get(0));

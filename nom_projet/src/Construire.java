@@ -55,7 +55,9 @@ public class Construire {
                 Toolbox.clearScreen();
                 System.out.println(map);
                 lecteur = new BufferedReader(new InputStreamReader(System.in));
-                actif = temp.moveCurseur(lecteur, true, quit);
+                boolean[] tab = temp.moveCurseur(lecteur, true, quit);
+                actif = tab[0];
+                quit = tab[1];
                 cooConstru = temp.getCooCurseur();
                 System.out.println(map);
                 tempb = map.getCellule(cooConstru.get(1) , cooConstru.get(0));

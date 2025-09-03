@@ -23,7 +23,7 @@ public class Main {
         
         int i=0;
         int y=0;
-        while (joueur.getArgentJ().getCount()>0 && joueur.getEauJ().getCount()>0 && joueur.getNourritureJ().getCount()>0&&y<11) {
+        while (joueur.getArgentJ().getCount()>0 && joueur.getEauJ().getCount()>0 && joueur.getNourritureJ().getCount()>0) {
             Toolbox.clearScreen();
             i++;
             menu = new Menu("Menu principal", "Que voulez vous faire",new String[]{"Construire","Detruire","Passer","Sauvegarder","Quitter"}, map2);
@@ -40,33 +40,32 @@ public class Main {
                 catch(NotBoundException nbe){System.err.println(nbe.getStackTrace());}
             }if(i>3){
                 ArrayList<Integer> tab= new ArrayList<>(Evenement.evenement(joueur));
-                    String[] tabString= new String[7];
-                    if (!tab.isEmpty() && tab != null){
-                        for(int z=0;z<tab.size();z++){
-                            if(tab.get(z)>0)tabString[z]="+"+tab.get(z);
-                            else tabString[z]=tab.get(z)+"";
-                        } 
-                    }
-                    Toolbox.print("Voici vos gains et pertes : ");
-                    System.out.println("Argent : " + tabString[0]);
-                    System.out.println("Population : " + tabString[1]);
-                    System.out.println("Eau : " + tabString[2]);
-                    System.out.println("Nourriture : " + tabString[3]);
-                    System.out.println("Materiaux : " + tabString[4]);
-            }
-                else Toolbox.print("Aucun Évenement n'a eu lieu");
-                Thread.sleep(2000);
-            }
+                String[] tabString= new String[7];
+                if (!tab.isEmpty() && tab != null){
+                    for(int z=0;z<tab.size();z++){
+                        if(tab.get(z)>0)tabString[z]="+"+tab.get(z);
+                        else tabString[z]=tab.get(z)+"";
+                    } 
+                }
+                Toolbox.print("Voici vos gains et pertes : ");
+                System.out.println("Argent : " + tabString[0]);
+                System.out.println("Population : " + tabString[1]);
+                System.out.println("Eau : " + tabString[2]);
+                System.out.println("Nourriture : " + tabString[3]);
+                System.out.println("Materiaux : " + tabString[4]);
+            } else Toolbox.print("Aucun Évenement n'a eu lieu");
+            Thread.sleep(2000);
             joueur.getArgentJ().updateCompteur();
             joueur.getEauJ().updateCompteur();
             joueur.getMatJ().updateCompteur();
             joueur.getNourritureJ().updateCompteur();
             joueur.getPopJ().updateCompteur();
             y++;
+        }
         String res = "";
         for (Ressource r : joueur.getRessources()){
             if (r.count < 0) res = r.getClass() + "";
-        }
+        }  
         Toolbox.print("-----------------------------------------------------------------------");
         Toolbox.print("Vous n'avez plus assez de : " + res);
         Toolbox.print("Fin de partie :) Merci d'avoir joué !!");

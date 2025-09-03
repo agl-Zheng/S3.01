@@ -23,7 +23,7 @@ public class Curseur {
         this.map.setCellule(croix, 0, 0);
     }
 
-    public boolean moveCurseur(BufferedReader lecteur, boolean isBuilding, boolean quit) throws NotBoundException, IOException, InterruptedException{
+    public boolean[] moveCurseur(BufferedReader lecteur, boolean isBuilding, boolean quit) throws NotBoundException, IOException, InterruptedException{
         this.map.setCellule(buffer,this.coo.get(0) , this.coo.get(1));
         String entree = lecteur.readLine();
         if(entree.length()==1){
@@ -49,12 +49,12 @@ public class Curseur {
                     Toolbox.print("Il n'y a rien à détruire ici");
                     Thread.sleep(1000);
                 }else{
-                    this.map.setCellule(buffer,this.coo.get(0) , this.coo.get(1));
                     quit = false;
-                    return false;
+                    this.map.setCellule(buffer,this.coo.get(0) , this.coo.get(1));
+                    return new boolean[]{false, quit};
                 }
             }else if(direction == 'x'){
-                return false;
+                return new boolean[]{false, quit};
             }
             else{
                 Toolbox.messageEntreeInv();
@@ -67,7 +67,7 @@ public class Curseur {
         croix.setSymbol("⭕");
         this.map.setCellule(croix, this.coo.get(0), this.coo.get(1));
         
-        return true;
+        return new boolean[]{true, quit};
     }
 
     public ArrayList<Integer> getCooCurseur() throws NotBoundException{
