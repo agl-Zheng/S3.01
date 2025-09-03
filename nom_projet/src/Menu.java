@@ -45,10 +45,10 @@ public class Menu {
     
     public boolean inputValidation() throws IOException{
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-        this.ans = br.readLine();
-        if (this.ans.length() == 0) return false;
-        if (this.options.contains(this.ans.substring(0, 1).toUpperCase() + this.ans.substring(1, this.ans.length()).toLowerCase()) 
-        || this.options.contains(this.ans.toLowerCase())) return true;
+        if ((this.ans = br.readLine()) != null && this.options != null && !this.ans.isEmpty()){
+            if (this.options.contains(this.ans.substring(0, 1).toUpperCase() + this.ans.substring(1, this.ans.length()).toLowerCase()) 
+            || this.options.contains(this.ans.toLowerCase())) return true;
+        }
         return false;
     }
 
