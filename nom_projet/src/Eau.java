@@ -3,8 +3,9 @@ package nom_projet.src;
 public class Eau extends Ressource{
 
     public Eau() {
-        super.count = 100;
-        super.max = 100;
+        super.name = "eau";
+        super.count = 50;
+        super.max = 50;
         super.intake = 0;
         super.outtake = 0;
     }
