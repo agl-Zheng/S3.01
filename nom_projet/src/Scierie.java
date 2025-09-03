@@ -7,7 +7,7 @@ public class Scierie extends Batiment{
     private String description;
     private int costA;
     private int costM;
-    private char symbol;
+    private String symbol;
     private int MatW;
     private boolean IncreasedIntake;
     
@@ -16,7 +16,7 @@ public class Scierie extends Batiment{
         this.description = "Un batiment pour avoir des Materiaux de construction";
         this.costA = 10;
         this.costM = 5;
-        this.symbol = 'S';
+        this.symbol = "🪚";
         this.MatW = 2;
         this.IncreasedIntake = false;
     }
@@ -40,7 +40,7 @@ public class Scierie extends Batiment{
 
 
 
-    public char getSymbol() {
+    public String getSymbol() {
         return symbol;
     }
     public String getDescription(){
@@ -53,7 +53,7 @@ public class Scierie extends Batiment{
     }
 
 
-    public void setSymbol(char symbol) {
+    public void setSymbol(String symbol) {
         this.symbol = symbol;
     }
 

@@ -17,7 +17,6 @@ public class Map {
             this.contenu.add(new ArrayList<Batiment>());
             for (int j = 0; j < nbColonne; j++) {
                 BatimentVide caseVide = new BatimentVide();
-                caseVide.setSymbol('.');
                 this.contenu.get(i).add(caseVide);
             }
         }
@@ -59,10 +58,15 @@ public class Map {
             res += c;
             c++;
             for(int j = 0; j < contenu.get(i).size(); j++){
-                if(contenu.get(i).get(j).getSymbol() == ' '){
-                    res += " • ";
-                }else{
-                    res += " " + contenu.get(i).get(j).getSymbol() + " ";
+                try {
+                    if (this.getCellule(i, j) instanceof BatimentVide){
+                        res += " " + contenu.get(i).get(j).getSymbol();
+                    }else{
+                        res += contenu.get(i).get(j).getSymbol();
+                    }
+                } catch (NotBoundException e) {
+                    // TODO Auto-generated catch block
+                    e.printStackTrace();
                 }
             }
             res += "\n" ;

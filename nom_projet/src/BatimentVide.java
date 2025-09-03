@@ -4,14 +4,14 @@ public class BatimentVide extends Batiment{
     private String name;
     private String description;
     private int cost;
-    private char symbol;
+    private String symbol;
     private String color;
     
     public BatimentVide(){
         this.name="vide";
         this.description="vide";
         this.cost=0;
-        this.symbol=' ';
+        this.symbol=" •";
         this.color=null;
     }
 
@@ -27,7 +27,7 @@ public class BatimentVide extends Batiment{
         return cost;
     }
 
-    public char getSymbol() {
+    public String getSymbol() {
         return symbol;
     }
 
@@ -35,7 +35,7 @@ public class BatimentVide extends Batiment{
         return color;
     }
 
-    public void setSymbol(char symbol) {
+    public void setSymbol(String symbol) {
         this.symbol = symbol;
     }
 

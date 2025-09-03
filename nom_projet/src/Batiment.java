@@ -6,7 +6,7 @@ public abstract class Batiment {
     private String description;
     private int moneyCost;
     private int materialCost;
-    private char symbol;
+    private String symbol;
     private String color;
 
     public String getName() {
@@ -20,7 +20,7 @@ public abstract class Batiment {
         return this.materialCost;
     }
 
-    public char getSymbol() {
+    public String getSymbol() {
         return this.symbol;
     }
 
@@ -36,7 +36,7 @@ public abstract class Batiment {
         this.description = description;
     }
 
-    public void setSymbol(char symbol) {
+    public void setSymbol(String symbol) {
         this.symbol = symbol;
     }
 

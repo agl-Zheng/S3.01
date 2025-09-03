@@ -5,7 +5,7 @@ public class Banque extends Batiment{
     private String description;
     private int costA;
     private int costM;
-    private char symbol;
+    private String symbol;
     private int ArgentW;
     private boolean IncreasedIntake;
     
@@ -14,7 +14,7 @@ public class Banque extends Batiment{
         this.description = "Un batiment pour avoir de l'argent";
         this.costA = 6;
         this.costM = 2;
-        this.symbol = 'B';
+        this.symbol = "🏦";
         this.ArgentW = 3;
         this.IncreasedIntake = false;
     }
@@ -35,7 +35,7 @@ public class Banque extends Batiment{
         return costM;
     }
 
-    public char getSymbol() {
+    public String getSymbol() {
         return symbol;
     }
 

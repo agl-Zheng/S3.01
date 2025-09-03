@@ -5,7 +5,7 @@ public class Ferme extends Batiment {
     private String description;
     private int costA;
     private int costM;
-    private char symbol;
+    private String symbol;
     private int NourritureW;
     private boolean IncreasedIntake;
     
@@ -14,7 +14,7 @@ public class Ferme extends Batiment {
         this.description = "Un batiment pour avoir de la nourriture";
         this.costA = 6;
         this.costM = 2;
-        this.symbol = 'F';
+        this.symbol = "🚜";
         this.NourritureW = 3;
         this.IncreasedIntake = false;
     }
@@ -35,7 +35,7 @@ public class Ferme extends Batiment {
         return costM;
     }
 
-    public char getSymbol() {
+    public String getSymbol() {
         return symbol;
     }
 

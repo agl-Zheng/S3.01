@@ -3,7 +3,7 @@ package nom_projet.src;
 public class Maison extends Batiment{
     private int inhabitant;
     private int capacity;
-    private char symbol;
+    private String symbol;
     private String name;
     private int costA;
     private int costM;
@@ -11,7 +11,7 @@ public class Maison extends Batiment{
 
     public Maison() {
         this.inhabitant = 0;
-        this.symbol = 'M';
+        this.symbol = " 🏠";
         this.name = "maison";
         this.costA = 4;
         this.costM = 2;
@@ -27,7 +27,7 @@ public class Maison extends Batiment{
         return this.inhabitant;
     }
 
-    public char getSymbol() {
+    public String getSymbol() {
         return this.symbol;
     }
 

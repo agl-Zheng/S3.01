@@ -3,7 +3,6 @@ package nom_projet.src;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.rmi.NotBoundException;
-import java.util.Scanner;
 import java.util.ArrayList;
 
 
@@ -19,7 +18,7 @@ public class Curseur {
         this.coo.add(0);
 
         BatimentVide croix = new BatimentVide();
-        croix.setSymbol('X');
+        croix.setSymbol(" X");
         this.buffer = this.map.getCellule(0, 0);
         this.map.setCellule(croix, 0, 0);
     }
@@ -52,7 +51,7 @@ public class Curseur {
             System.out.println("Entréen invalide");
         }
         BatimentVide croix = new BatimentVide();
-        croix.setSymbol('X');
+        croix.setSymbol(" X");
         this.map.setCellule(croix, this.coo.get(0), this.coo.get(1));
         return true;
     }

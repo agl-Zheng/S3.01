@@ -5,7 +5,7 @@ public class Puit extends Batiment{
     private String description;
     private int costA;
     private int costM;
-    private char symbol;
+    private String symbol;
     private int EauW;
     private boolean IncreasedIntake;
     
@@ -14,7 +14,7 @@ public class Puit extends Batiment{
         this.description = "Un batiment pour avoir de l'eau";
         this.costA = 5;
         this.costM = 4;
-        this.symbol = 'P';
+        this.symbol = "🕳️";
         this.EauW = 2;
         this.IncreasedIntake = false;
     }
@@ -35,7 +35,7 @@ public class Puit extends Batiment{
         return costM;
     }
 
-    public char getSymbol() {
+    public String getSymbol() {
         return symbol;
     }
 
