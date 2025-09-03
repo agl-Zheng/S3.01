@@ -32,13 +32,21 @@ public class Toolbox {
 
     public static void afficherAscii(String pathfile){
         try {
+            
             List<String[]> data = readCSV(pathfile);
             
              for (String[] row : data) {
             for (String value : row) {
-                Thread.sleep(30);
-                System.out.print(value + " ");
+                try{
+                  Thread.sleep(30);  
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                }
+                
+                
+                System.out.print(ANSI_BLUE + value + " " + ANSI_RESET);
             }
+
             System.out.println();
         }
 
