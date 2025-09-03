@@ -38,7 +38,7 @@ public class Toolbox {
              for (String[] row : data) {
             for (String value : row) {
                 try{
-                  Thread.sleep(30);  
+                  Thread.sleep(10);  
                 } catch (InterruptedException e) {
                     Thread.currentThread().interrupt();
                 }

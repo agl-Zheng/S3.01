@@ -9,12 +9,14 @@ public class Intro {
     //Classe qui "libère le main"
         static List<String[]> intro;
         public static String nomUser = "Carle";
+
+
         public static void lancerIntro() throws InterruptedException{
-            
             Toolbox.clearScreen();
-            
             try {
                 Toolbox.afficherAscii("./nom_projet/rsc/logo_titre.txt");
+                Thread.sleep(1000);
+                Toolbox.clearScreen();
                 intro = Toolbox.readCSV("nom_projet/rsc/intro.csv");
                 if (!intro.isEmpty()) {
                    Toolbox.print(Arrays.toString(intro.get(0)) + Toolbox.ANSI_BLUE);
@@ -33,9 +35,6 @@ public class Intro {
                 System.out.println("Erreur intro.java lecture csv" + e.getMessage());
                 intro = Collections.emptyList();
             }
-            
-
-
             java.io.BufferedReader reader = new java.io.BufferedReader(new java.io.InputStreamReader(System.in));
             try {
                 System.out.print("Votre choix (1-3) ");
