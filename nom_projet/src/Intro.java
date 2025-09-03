@@ -14,6 +14,7 @@ public class Intro {
             Toolbox.clearScreen();
             
             try {
+                Toolbox.afficherAscii("./nom_projet/rsc/logo_titre.txt");
                 intro = Toolbox.readCSV("nom_projet/rsc/intro.csv");
                 if (!intro.isEmpty()) {
                    Toolbox.print(Arrays.toString(intro.get(0)) + Toolbox.ANSI_BLUE);

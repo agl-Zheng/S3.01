@@ -36,6 +36,7 @@ public class Toolbox {
             
              for (String[] row : data) {
             for (String value : row) {
+                Thread.sleep(30);
                 System.out.print(value + " ");
             }
             System.out.println();
