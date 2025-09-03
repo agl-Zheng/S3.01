@@ -1,4 +1,4 @@
-Projet AGILE 2025-2026 - Groupe 12 - Medieval Horizon
+# Projet AGILE 2025-2026 - Groupe 12 - Medieval Horizon
 
 Emile CAMARD
 Paul DELAVICTOIRE
@@ -7,7 +7,7 @@ Angel ZHENG
 Alex DUPUIS-LEPEZ
 Malori ALVAREZ
 
-# Sprint 1
+# Sprint 4
 
 Scrum Master : Angel ZHENG
 
@@ -15,30 +15,30 @@ Scrum Master : Angel ZHENG
 
 ### Ce que nous avons fait durant ce sprint
 
-Nous avons réaliser les bases de la construction ainsi qu'un "curseur" 
+Nous avons réalisé les bases de la construction ainsi qu'un "curseur".
 
 ### Ce que nous allons faire durant le prochain sprint
 
+Nous allons ajouter les tours, améliorer la construction et mettre en place le début d'une histoire.
 
 ## Rétrospective
 
 ### Sur quoi avons-nous buté ?
 
-Nous nous sommes éparpillés, nous avons voulu trop faire et avons sous-estimé certaines tâches.
+Nous avons eu des problèmes avec les push et les pulls dus à un problème de communication.
 
 * Qu'est-ce qui s'est parfaitement bien passé pendant le sprint
-  Notre communication a été bonne, malgré nos erreurs.
+    - Ce qui s'est parfaitement bien passé est la division des tâches, chaque membre avait une tâche à faire.
 * Qu’est-ce qui m'a irrité ? dérangé ?
-  Les problèmes avec git.
+    - Ce qui m'a irrité, ce sont les problèmes que nous avons rencontrés avec le Git.
 
 ### PDCA
 
 * Quel sujet souhaitons-nous améliorer ? (1 seul)
-  Nous devons réussir à travailler de manière plus efficace et mieux répartir les tâches
+    - Nous devons améliorer notre communication concernant le Git.
 * Comment améliorer (3 options recommandées)
-
-- Nous devons réfléchir à faire des tâches plus efficaces, en diviser certaines.
-- Nous devons nous concentrer sur l’essentiel et éviter de trop nous éparpiller.
+    - Nous devons apprendre à communiquer lors de l'utilisation de GitLab.
+    - Nous devrions également améliorer notre productivité.
 
 * Quelle action mettons-nous en place sur le prochain sprint
-  Nous allons réfléchir à quelles tâches sont essentielles au projet pour nous concentrer dessus.
+    - Nous allons réfléchir à comment nous pouvons communiquer efficacement afin de ne pas avoir de problème de git sans détruire les points d'audition de toute la salle.
