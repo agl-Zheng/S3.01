@@ -7,13 +7,12 @@ import java.util.List;
 
 public class Intro {
     //Classe qui "libère le main"
-        public String nom= "Carle";
         List<String[]> intro;
-
+        public String nomUser = "Carle";
         public void lancerIntro(){
-            System.out.print("\033[H\033[2J");
             
-
+            Toolbox.clearScreen();
+            
             try {
                 intro = Toolbox.readCSV("nom_projet/rsc/intro.csv");
                 if (!intro.isEmpty()) {
@@ -43,8 +42,8 @@ public class Intro {
                 int choix = Integer.parseInt(input);
                 if (choix == 1) {
                 Toolbox.print("Quel est votre nom ? : \n");
-                nom = reader.readLine();
-                Toolbox.print("Bienvenue " + nom +" :)");
+                nomUser = " " + reader.readLine() + " ";
+                Toolbox.print("Bienvenue " + nomUser +" :)");
                 } else if (choix == 2) { 
                     print("Pas encore implémenté");
                 } else if (choix == 3) {
