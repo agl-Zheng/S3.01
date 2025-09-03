@@ -32,7 +32,7 @@ public class Detruire {
             cooConstru = temp.getCooCurseur();
             System.out.println(map);
         }
-        Batiment b = map.getCellule(cooConstru.get(0), cooConstru.get(1));
+        Batiment b = map.getCellule(cooConstru.get(1), cooConstru.get(0));
         try{this.map.setCellule(new BatimentVide(), cooConstru.get(0), cooConstru.get(1));}
         catch(NotBoundException e){e.printStackTrace();}
         b.disableSpecificRule(j);
