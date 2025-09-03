@@ -48,10 +48,11 @@ public class Construire {
 
                 Curseur temp = new Curseur(map);
                 System.out.println(map);
-                Scanner lecteur = new Scanner(System.in);
+                BufferedReader lecteur;
                 boolean actif = true;
                 ArrayList<Integer> cooConstru = new ArrayList<>();
                 while (actif) {
+                    lecteur = new BufferedReader(new InputStreamReader(System.in));
                     actif = temp.moveCurseur(lecteur);
                     cooConstru = temp.getCooCurseur();
                     System.out.println(map);

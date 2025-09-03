@@ -1,5 +1,7 @@
 package nom_projet.src;
 
+import java.io.BufferedReader;
+import java.io.IOException;
 import java.rmi.NotBoundException;
 import java.util.Scanner;
 import java.util.ArrayList;
@@ -22,9 +24,9 @@ public class Curseur {
         this.map.setCellule(croix, 0, 0);
     }
 
-    public boolean moveCurseur(Scanner lecteur) throws NotBoundException{
+    public boolean moveCurseur(BufferedReader lecteur) throws NotBoundException, IOException{
         this.map.setCellule(buffer,this.coo.get(0) , this.coo.get(1));
-        String entree = lecteur.nextLine();
+        String entree = lecteur.readLine();
         System.out.println(entree);
         if(entree.length()==1){
             char direction = entree.charAt(0);
@@ -40,7 +42,6 @@ public class Curseur {
             else if(direction == 'z' && this.coo.get(1) > 0){
                 this.coo.set(1, this.coo.get(1)- 1);
             }else if(direction == 'v'){
-                lecteur.close();
                 this.map.setCellule(buffer,this.coo.get(0) , this.coo.get(1));
                 return false;
             }
