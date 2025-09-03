@@ -13,4 +13,9 @@ public class Nourriture extends Ressource{
     public String toString(){
         return "🍗 " + super.toString();
     }
+
+
+        public  void setMax(int val){
+            this.max=+val;
+        }
 }

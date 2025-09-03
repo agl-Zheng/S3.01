@@ -9,6 +9,8 @@ public class Materiaux extends Ressource{
         super.outtake = 0;
     }
 
+    
+
     @Override
     public String toString(){
         return "🪵  " + super.toString();
@@ -17,4 +19,8 @@ public class Materiaux extends Ressource{
     public void spend(int value){
         super.count -= value;
     }
+
+        public  void setMax(int val){
+            this.max=+val;
+        }
 }

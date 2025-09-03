@@ -13,4 +13,8 @@ public class Population extends Ressource{
     public String toString(){
         return "👤 " +this.count + "/" + this.max;
     }
+
+        public  void setMax(int val){
+            this.max=+val;
+        }
 }

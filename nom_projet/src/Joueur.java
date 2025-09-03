@@ -43,6 +43,26 @@ public class Joueur {
         return (Population) this.resources[4] ;
     }
 
+    public void setArgentJ(Argent argent) {
+        this.resources[0] = argent;
+    }
+
+    public void setEauJ(Eau eau) {
+        this.resources[1] = eau;
+    }
+
+    public void setMatJ(Materiaux mat) {
+        this.resources[2] = mat;
+    }
+
+    public void setNourritureJ(Nourriture nourriture) {
+        this.resources[3] = nourriture;
+    }
+
+    public void setPopJ(Population pop) {
+        this.resources[4] = pop;
+    }
+
     public String toString(){
         return "Ressource :\n" + this.getArgentJ() + "\t" + this.getMatJ() + "\n" + this.getEauJ() + '\t' + this.getNourritureJ() + "\t\t" + this.getPopJ(); 
     }

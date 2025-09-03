@@ -13,4 +13,8 @@ public class Eau extends Ressource{
     public String toString(){
         return "💧 " + super.toString();
     }
+
+        public  void setMax(int val){
+            this.max=+val;
+        }
 }
