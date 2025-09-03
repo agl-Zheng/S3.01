@@ -69,7 +69,8 @@ public class Menu {
 
     public boolean calls() throws IOException, NotBoundException{
         boolean isSelected = false;
-        while(this.inputValidation() && !isSelected){
+        boolean valideInput  = this.inputValidation();
+        if(valideInput && !isSelected){
             isSelected = callConstruct();
             isSelected = callDestruct();
             if (this.ans.equalsIgnoreCase("passer")) return false;;
