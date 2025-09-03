@@ -67,6 +67,16 @@ public class Menu {
         return true;
     }
 
+        private boolean callQuitter(Joueur j) {
+        if (this.ans.equalsIgnoreCase("quitter")) {
+            System.out.println("Vous avez choisi de quitter le jeu, aurevoir ! .");
+            System.exit(0);
+            return false;
+        }
+        return true;
+    }
+    
+
     public boolean calls(Joueur j) throws IOException, NotBoundException{
         boolean isSelected = false;
         boolean valideInput  = this.inputValidation();
@@ -74,6 +84,7 @@ public class Menu {
             isSelected = callConstruct(j);
             isSelected = callDestruct(j);
             isSelected = callSauvegarde(j);
+            isSelected = callQuitter(j);
             if (this.ans.equalsIgnoreCase("passer")) return false;
                 
             if(!isSelected){
