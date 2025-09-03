@@ -62,11 +62,6 @@ public class Menu {
         return true;
     }
 
-    private boolean callSkip(){
-        if (this.ans.equalsIgnoreCase("passer")) new Passer();
-        return true;
-    }
-
     public boolean calls(Joueur j) throws IOException, NotBoundException{
         boolean isSelected = false;
         boolean valideInput  = this.inputValidation();

@@ -34,5 +34,6 @@ public class Main {
             joueur.getPopJ().updateCompteur();
             y++;
         }
+        Toolbox.print("Fin de partie :) Merci d'avoir joué !!");
     }
 }
