@@ -4,6 +4,7 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.rmi.NotBoundException;
+import java.util.ArrayList;
 
 public class Detruire {
     private Map map;
@@ -20,16 +21,20 @@ public class Detruire {
 
     public Map destruct() throws IOException, NotBoundException{
         String ans = "";
-        Location l = new Location("", map);
         boolean stop = false;
         System.out.println(this);
-        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-        do{
-            ans = br.readLine();
-            l = new Location(ans, map);
-            stop = ans.equalsIgnoreCase("xx");  
-        }while(!l.convert() && !stop);
-        try{this.map.setCellule(new BatimentVide(), l.getX(), l.getY());}
+        Curseur temp = new Curseur(map);
+        System.out.println(map);
+        BufferedReader lecteur;
+        boolean actif = true;
+        ArrayList<Integer> cooConstru = new ArrayList<>();
+        while (actif) {
+            lecteur = new BufferedReader(new InputStreamReader(System.in));
+            actif = temp.moveCurseur(lecteur);
+            cooConstru = temp.getCooCurseur();
+            System.out.println(map);
+        }
+        try{this.map.setCellule(new BatimentVide(), cooConstru.get(0), cooConstru.get(1));}
         catch(NotBoundException e){e.printStackTrace();}
         System.out.println(this.map);
         System.out.println("Vous avez détruit un batiment");
