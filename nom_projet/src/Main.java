@@ -12,7 +12,7 @@ public class Main {
         Map map2;
         if(Intro.chargerSauvegarde){
             map2 = ChargePartie.chargeMap();
-            joueur = new Joueur(Intro.nomUser);
+            joueur = ChargePartie.chargeJoueur();
         }else {
             joueur = new Joueur(Intro.nomUser);
             map2 = new Map(10, 10);

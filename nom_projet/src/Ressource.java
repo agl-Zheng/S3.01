@@ -56,8 +56,7 @@ public abstract class Ressource {
         }
     }
     public void setCount(int count2) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'setCount'");
+        this.count = count2;
     }
 
     public void spend(int value){

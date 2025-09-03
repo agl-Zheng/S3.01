@@ -14,7 +14,6 @@ public class ChargePartie {
         List<String[]> temp = Toolbox.readCSV(file);
         for(int i = 0; i < temp.size(); i++ ){
             for(int j = 0; j < temp.get(i).length; j++){
-                System.out.println(i);
                 terrain.setCellule(Toolbox.parseBatiment(temp.get(i)[j]), i, j);
             }
         }
@@ -22,15 +21,16 @@ public class ChargePartie {
     }
 
     public static Joueur chargeJoueur() throws IOException, NotBoundException{
-        Joueur terrain = new Joueur(filePath);
         String file = ChargePartie.filePath + "/joueur.csv";
         List<String[]> temp = Toolbox.readCSV(file);
+        Joueur joueur = new Joueur(temp.get(0)[0]);
+        Ressource[] ressources = joueur.getRessources();
         for(int i = 1; i < temp.size(); i++ ){
-            for(int j = 0; j < temp.get(i).length; j++){
-                System.out.println(i);
-                terrain.setCellule(Toolbox.parseBatiment(temp.get(i)[j]), i, j);
-            }
+            ressources[i-1].setCount(Integer.parseInt(temp.get(i)[0]));
+            ressources[i-1].setMax(Integer.parseInt(temp.get(i)[1]));
+            ressources[i-1].increaseIntake(Integer.parseInt(temp.get(i)[2]));
+            ressources[i-1].increaseOuttake(Integer.parseInt(temp.get(i)[3]));
         }
-        
+        return joueur;
     }
 }
