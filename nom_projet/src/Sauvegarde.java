@@ -27,7 +27,9 @@ public class Sauvegarde {
                     writer.write(";");
                 }
                 writer.write(map.getCellule(i,9).getName());
-                writer.newLine();
+                if(i <9){
+                    writer.newLine();
+                }
             }
         } catch (IOException e) {
             e.printStackTrace();
