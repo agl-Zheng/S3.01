@@ -9,6 +9,11 @@ public class Argent extends Ressource{
         super.outtake = 0;
     }
     
+
+        public  void setMax(int val){
+            this.max=+val;
+        }
+    
     @Override
     public String toString(){
         return "💲 " + super.toString();
@@ -17,4 +22,5 @@ public class Argent extends Ressource{
     public void spend(int value){
         super.spend(value);
     }
+
 }

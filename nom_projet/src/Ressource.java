@@ -64,4 +64,6 @@ public abstract class Ressource {
         this.count -= value;
     }
 
+    public abstract void setMax(int val);
+
 }
