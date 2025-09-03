@@ -46,5 +46,9 @@ public class Joueur {
     public String toString(){
         return "Ressource :\n" + this.getArgentJ() + "\t" + this.getMatJ() + "\n" + this.getEauJ() + '\t' + this.getNourritureJ() + "\t\t" + this.getPopJ(); 
     }
+
+    public Ressource[] getRessources(){
+        return this.resources;
+    }
 }
 
