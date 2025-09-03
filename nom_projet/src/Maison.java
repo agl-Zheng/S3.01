@@ -3,44 +3,20 @@ package nom_projet.src;
 public class Maison extends Batiment{
     private int inhabitant;
     private int capacity;
-    private String symbol;
-    private String name;
-    private int costA;
-    private int costM;
     private boolean intakeIncreased;
 
     public Maison() {
         this.inhabitant = 0;
-        this.symbol = " 🏠";
-        this.name = "maison";
-        this.costA = 4;
-        this.costM = 2;
+        super.symbol = " 🏠";
+        super.name = "maison";
+        super.moneyCost = 4;
+        super.materialCost = 2;
         this.capacity = 4;
         this.intakeIncreased = false;
     }
-
-    public int getHabitant() {
-        return this.inhabitant;
-    }
-
+    
     public int getInhabitant() {
         return this.inhabitant;
-    }
-
-    public String getSymbol() {
-        return this.symbol;
-    }
-
-    public String getName() {
-        return this.name;
-    }
-
-    public int getCostA() {
-        return this.costA;
-    }
-
-    public int getCostM(){
-        return this.costM;
     }
 
     public void applySpecificRule(Joueur j){

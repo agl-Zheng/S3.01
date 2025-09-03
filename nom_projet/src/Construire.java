@@ -47,7 +47,6 @@ public class Construire {
             BufferedReader lecteur;
             boolean actif = true;
             ArrayList<Integer> cooConstru = new ArrayList<>();
-            int i = 0;
             while (actif) {
                 Toolbox.clearScreen();
                 System.out.println(map);
