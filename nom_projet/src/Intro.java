@@ -9,7 +9,7 @@ public class Intro {
     //Classe qui "libère le main"
         static List<String[]> intro;
         public static String nomUser = "Carle";
-        public static void lancerIntro(){
+        public static void lancerIntro() throws InterruptedException{
             
             Toolbox.clearScreen();
             

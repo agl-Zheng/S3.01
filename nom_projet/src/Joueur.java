@@ -2,19 +2,17 @@ package nom_projet.src;
 
 public class Joueur {
     private String name;
-    private Argent argentJ;
-    private Eau eauJ;
-    private Materiaux matJ;
-    private Nourriture nourritureJ;
-    private Population popJ;
+    private Ressource[] resources;
 
     public Joueur (String name){
         this.name = name;
-        this.argentJ = new Argent();
-        this.eauJ = new Eau();
-        this.matJ = new Materiaux();
-        this.nourritureJ = new Nourriture();
-        this.popJ = new Population();
+        this.resources = new Ressource[]{new Argent(), new Eau(), new Materiaux(), new Nourriture(), new Population()};
+    }
+
+    public void decreaseRes(int[] ress){
+        for (int i = 0; i < this.resources.length; i++){
+            this.resources[i].count += ress[i];
+        }
     }
 
     public String getName() {
@@ -26,27 +24,27 @@ public class Joueur {
     }
 
     public Argent getArgentJ() {
-        return this.argentJ;
+        return (Argent) this.resources[0];
     }
 
     public Eau getEauJ() {
-        return this.eauJ;
+        return (Eau) this.resources[1];
     }
 
     public Materiaux getMatJ() {
-        return this.matJ;
+        return (Materiaux) this.resources[2];
     }
 
     public Nourriture getNourritureJ() {
-        return this.nourritureJ;
+        return (Nourriture) this.resources[3];
     }
 
     public Population getPopJ() {
-        return this.popJ;
+        return (Population) this.resources[4] ;
     }
 
     public String toString(){
-        return "Ressource :\n" + this.argentJ + "\t" + this.matJ + "\n" + this.eauJ + '\t' + this.nourritureJ + "\t\t" + this.popJ; 
+        return "Ressource :\n" + this.getArgentJ() + "\t" + this.getMatJ() + "\n" + this.getEauJ() + '\t' + this.getNourritureJ() + "\t\t" + this.getPopJ(); 
     }
 }
 

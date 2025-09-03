@@ -7,7 +7,7 @@ import java.util.List;
 import nom_projet.src.Toolbox;
 
 public class testToolbox {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws InterruptedException {
         // CSV print
         try {   
             List<String[]> data = Toolbox.readCSV("./nom_projet/test/abc.csv"); // retourne list data

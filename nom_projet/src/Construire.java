@@ -61,8 +61,7 @@ public class Construire {
             try{this.map.setCellule(b, cooConstru.get(0), cooConstru.get(1));}
             catch(NotBoundException e){e.printStackTrace();}
 
-            j.getArgentJ().spend(b.getMoney());
-            j.getMatJ().spend(b.getMaterial());
+            j.decreaseRes(new int[]{b.getMoney(), 0, b.getMaterial(), 0, 0});
             b.applySpecificRule(j);
 
             System.out.println(this.map);

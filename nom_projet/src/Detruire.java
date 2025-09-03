@@ -29,6 +29,8 @@ public class Detruire {
         boolean actif = true;
         ArrayList<Integer> cooConstru = new ArrayList<>();
         while (actif) {
+            Toolbox.clearScreen();
+            System.out.println(map);
             lecteur = new BufferedReader(new InputStreamReader(System.in));
             actif = temp.moveCurseur(lecteur);
             cooConstru = temp.getCooCurseur();

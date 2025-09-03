@@ -60,4 +60,8 @@ public abstract class Ressource {
         throw new UnsupportedOperationException("Unimplemented method 'setCount'");
     }
 
+    public void spend(int value){
+        this.count -= value;
+    }
+
 }

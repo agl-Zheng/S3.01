@@ -15,6 +15,6 @@ public class Argent extends Ressource{
     }
 
     public void spend(int value){
-        super.count -= value;
+        super.spend(value);
     }
 }

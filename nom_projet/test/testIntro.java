@@ -3,9 +3,9 @@
     import nom_projet.src.Intro;
 
     public class testIntro {
-        public static void main(String[] args){
+        public static void main(String[] args) throws InterruptedException{
             
             Intro intro = new Intro();
-            intro.lancerIntro();
+            Intro.lancerIntro();
         }
     }

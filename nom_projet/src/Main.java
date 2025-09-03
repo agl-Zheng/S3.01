@@ -5,7 +5,7 @@ import java.rmi.NotBoundException;
 
 public class Main {
 
-    public static void main(String[] args) throws NotBoundException {  
+    public static void main(String[] args) throws NotBoundException, InterruptedException {  
         Toolbox.clearScreen(); 
         Intro.lancerIntro();
         Joueur joueur = new Joueur(Intro.nomUser);
