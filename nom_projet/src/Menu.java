@@ -35,7 +35,7 @@ public class Menu {
     }
     
     public String toString(){
-        String opts = "["+ Couleurs.ANSI_RED + this.label.toUpperCase() + Couleurs.ANSI_RESET + "] \n";
+        String opts = "["+ Toolbox.ANSI_RED + this.label.toUpperCase() + Toolbox.ANSI_RESET + "] \n";
         for (int i = 0; i < this.options.size(); i++){
             opts += this.options.get(i) + "\n";
         }
@@ -52,8 +52,8 @@ public class Menu {
         return false;
     }
 
-    private boolean callConstruct() throws IOException, NotBoundException{
-        if (this.ans.equalsIgnoreCase("construire")) new Construire(map).build();
+    private boolean callConstruct(Joueur j) throws IOException, NotBoundException{
+        if (this.ans.equalsIgnoreCase("construire")) new Construire(map).build(j);
         return true;
     }
     
@@ -67,11 +67,11 @@ public class Menu {
         return true;
     }
 
-    public boolean calls() throws IOException, NotBoundException{
+    public boolean calls(Joueur j) throws IOException, NotBoundException{
         boolean isSelected = false;
         boolean valideInput  = this.inputValidation();
         if(valideInput && !isSelected){
-            isSelected = callConstruct();
+            isSelected = callConstruct(j);
             isSelected = callDestruct();
             if (this.ans.equalsIgnoreCase("passer")) return false;;
                 

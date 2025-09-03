@@ -7,7 +7,6 @@ public class Joueur {
     private Materiaux matJ;
     private Nourriture nourritureJ;
     private Population popJ;
-    private String mapName;
 
     public Joueur (String name){
         this.name = name;
@@ -44,6 +43,10 @@ public class Joueur {
 
     public Population getPopJ() {
         return popJ;
+    }
+
+    public String toString(){
+        return "Ressource :\n" + this.argentJ + "\t" + this.matJ + "\n" + this.eauJ + '\t' + this.nourritureJ + "\t\t" + this.popJ; 
     }
 }
 

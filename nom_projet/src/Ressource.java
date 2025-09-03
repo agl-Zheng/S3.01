@@ -1,10 +1,10 @@
 package nom_projet.src;
 
 public abstract class Ressource {
-    private int count;
-    private int max;
-    private int intake;
-    private int outtake;
+    protected int count;
+    protected int max;
+    protected int intake;
+    protected int outtake;
 
     public String toString(){
         return this.count + "/" + this.max + " (" + this.sign() + (this.intake - this.outtake) + ")";
@@ -54,6 +54,10 @@ public abstract class Ressource {
         else if(this.count<0){
             this.count=0;
         }
+    }
+    public void setCount(int count2) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'setCount'");
     }
 
 }

@@ -52,14 +52,15 @@ public class Main {
         int y=0;
         while (joueur.getArgentJ().getCount()>0 && joueur.getEauJ().getCount()>0 && joueur.getNourritureJ().getCount()>0&&y<11) {
             i++;
-            System.out.println("map de " +joueur.getName());
+            System.out.println("map de " +joueur.getName() + "\n---");
+            System.out.println(joueur);
             menu = new Menu("Menu principale", "Que voulez vous faire",new String[]{"Construire","Detruire","Passer"}, map2);
             boolean tour=true;
             while(tour){
                 System.out.println(map2);
                 System.out.println("tour "+i);
                 System.out.println(menu);
-                try{tour=menu.calls();}
+                try{tour=menu.calls(joueur);}
                 catch(IOException e){System.err.println(e.getStackTrace());}
                 catch(NotBoundException nbe){System.err.println(nbe.getStackTrace());}
             }

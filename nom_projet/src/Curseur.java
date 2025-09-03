@@ -27,7 +27,6 @@ public class Curseur {
     public boolean moveCurseur(BufferedReader lecteur) throws NotBoundException, IOException{
         this.map.setCellule(buffer,this.coo.get(0) , this.coo.get(1));
         String entree = lecteur.readLine();
-        System.out.println(entree);
         if(entree.length()==1){
             char direction = entree.charAt(0);
             if(direction == 'd' && this.coo.get(0) < 10){ //TODO Faire get nb colonne 

@@ -1,16 +1,12 @@
 package nom_projet.src;
 
 public class Argent extends Ressource{
-    private int count;
-    private int max;
-    private int intake;
-    private int outtake;
 
     public Argent() {
-        this.count = 100;
-        this.max = 100;
-        this.intake = 0;
-        this.outtake = 0;
+        super.count = 50;
+        super.max = 100;
+        super.intake = 0;
+        super.outtake = 0;
     }
     
     @Override
@@ -19,6 +15,6 @@ public class Argent extends Ressource{
     }
 
     public void spend(int value){
-        this.count -= value;
+        super.count -= value;
     }
 }

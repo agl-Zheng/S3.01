@@ -1,10 +1,6 @@
 package nom_projet.src;
 
 public class Population extends Ressource{
-    private int count;
-    private int max;
-    private int intake;
-    private int outtake;
 
     public Population(){
         this.count = 1;
