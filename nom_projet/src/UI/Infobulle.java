@@ -1,8 +1,8 @@
 package nom_projet.src.UI;
 
-public class Infobulle {
+public class Infobulle implements Visuel{
     public boolean visible; 
-    
+
     public void afficher(){
 
     }
