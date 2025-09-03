@@ -1,8 +1,11 @@
 package nom_projet.src;
 
+import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Scanner;
 
 public class Toolbox {
 
@@ -20,9 +23,9 @@ public class Toolbox {
 
     //scanner pour read csv et mettre dans list, readCSV(mettre depuis groupe-12 chemin vers csv) utiliser délimiteurs ';' 
     public static List<String[]> readCSV(String filePath) throws java.io.IOException {
-        List<String[]> data = new java.util.ArrayList<>();
+        List<String[]> data = new ArrayList<>();
 
-        try (java.util.Scanner scanner = new java.util.Scanner(new java.io.File(filePath))) {
+        try (Scanner scanner = new Scanner(new java.io.File(filePath))) {
             while (scanner.hasNextLine()) {
                 String line = scanner.nextLine();
                 String[] values = line.split(";");
@@ -30,6 +33,23 @@ public class Toolbox {
             }
         } 
         return data;
+    }
+
+    public static String[] readCSVindex(String filePath, int index) throws IOException {
+        int currentLine = 1;
+        String[] tab = null;
+
+        try (Scanner scanner = new Scanner(new File(filePath))) {
+            while (scanner.hasNextLine()) {
+                String line = scanner.nextLine();
+                if (currentLine == index) { // a trouvé la ligne
+                    tab = line.split(";");
+                    break;
+                }
+                currentLine++;
+            }
+        }
+        return tab;
     }
 
 
