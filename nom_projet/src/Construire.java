@@ -36,10 +36,7 @@ public class Construire {
     }
 
     public Map build(Joueur j) throws IOException, NotBoundException{
-        String ans = "";
         String battype = "";
-        Location l = new Location("", map);
-        boolean stop = false;
         System.out.println(this);
         if (this.menu.inputValidation()){
             battype = this.menu.getAns();
@@ -50,11 +47,15 @@ public class Construire {
             BufferedReader lecteur;
             boolean actif = true;
             ArrayList<Integer> cooConstru = new ArrayList<>();
+            int i = 0;
             while (actif) {
+                Toolbox.clearScreen();
+                System.out.println(map);
                 lecteur = new BufferedReader(new InputStreamReader(System.in));
                 actif = temp.moveCurseur(lecteur);
                 cooConstru = temp.getCooCurseur();
                 System.out.println(map);
+
             }
             Batiment b = this.parseBatiment(battype);
             try{this.map.setCellule(b, cooConstru.get(0), cooConstru.get(1));}
