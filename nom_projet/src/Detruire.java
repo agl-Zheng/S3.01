@@ -8,20 +8,16 @@ import java.util.ArrayList;
 
 public class Detruire {
     private Map map;
-    private Construire construire;
 
     public Detruire(Map map){
         this.map = map;
-        this.construire = new Construire(this.map);
     }
 
     public String toString(){
         return "Quelle case voulez-vous détruire : ";
     }
 
-    public Map destruct() throws IOException, NotBoundException{
-        String ans = "";
-        boolean stop = false;
+    public Map destruct(Joueur j) throws IOException, NotBoundException{
         System.out.println(this);
         Curseur temp = new Curseur(map);
         System.out.println(map);
@@ -36,8 +32,10 @@ public class Detruire {
             cooConstru = temp.getCooCurseur();
             System.out.println(map);
         }
+        Batiment b = map.getCellule(cooConstru.get(0), cooConstru.get(1));
         try{this.map.setCellule(new BatimentVide(), cooConstru.get(0), cooConstru.get(1));}
         catch(NotBoundException e){e.printStackTrace();}
+        b.disableSpecificRule(j);
         System.out.println(this.map);
         System.out.println("Vous avez détruit un batiment");
         return this.map;

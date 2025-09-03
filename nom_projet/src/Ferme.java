@@ -24,5 +24,13 @@ public class Ferme extends Batiment {
             this.IncreasedIntake = true;
         }
     }
+
+    @Override
+    public void disableSpecificRule(Joueur j) {
+        if (this.IncreasedIntake){
+            j.getNourritureJ().decreaseIntake(this.NourritureW);
+            this.IncreasedIntake = false;
+        }
+    }
     
 }

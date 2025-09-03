@@ -10,9 +10,9 @@ public class Argent extends Ressource{
     }
     
 
-        public  void setMax(int val){
-            this.max=+val;
-        }
+    public  void setMax(int val){
+        this.max=+val;
+    }
     
     @Override
     public String toString(){

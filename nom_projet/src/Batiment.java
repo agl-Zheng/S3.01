@@ -45,5 +45,6 @@ public abstract class Batiment {
     }
 
     public abstract void applySpecificRule(Joueur j);
+    public abstract void disableSpecificRule(Joueur j);
 
 }
