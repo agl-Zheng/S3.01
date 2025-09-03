@@ -11,7 +11,7 @@ public class Joueur {
 
     public void decreaseRes(int[] ress){
         for (int i = 0; i < this.resources.length; i++){
-            this.resources[i].count += ress[i];
+            this.resources[i].count -= ress[i];
         }
     }
 

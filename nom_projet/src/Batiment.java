@@ -2,12 +2,12 @@ package nom_projet.src;
 
 
 public abstract class Batiment {
-    private String name;
-    private String description;
-    private int moneyCost;
-    private int materialCost;
-    private String symbol;
-    private String color;
+    protected String name;
+    protected String description;
+    protected int moneyCost;
+    protected int materialCost;
+    protected String symbol;
+    protected String color;
 
     public String getName() {
         return this.name;
