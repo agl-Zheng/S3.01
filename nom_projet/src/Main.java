@@ -38,9 +38,8 @@ public class Main {
                 try{tour=menu.calls(joueur);}
                 catch(IOException e){System.err.println(e.getStackTrace());}
                 catch(NotBoundException nbe){System.err.println(nbe.getStackTrace());}
-            if(i>3){
+            }if(i>3){
                 ArrayList<Integer> tab= new ArrayList<>(Evenement.evenement(joueur));
-                {
                     String[] tabString= new String[7];
                     if (!tab.isEmpty() && tab != null){
                         for(int z=0;z<tab.size();z++){
@@ -54,7 +53,6 @@ public class Main {
                     System.out.println("Eau : " + tabString[2]);
                     System.out.println("Nourriture : " + tabString[3]);
                     System.out.println("Materiaux : " + tabString[4]);
-                }
             }
                 else Toolbox.print("Aucun Évenement n'a eu lieu");
                 Thread.sleep(2000);
@@ -65,7 +63,6 @@ public class Main {
             joueur.getNourritureJ().updateCompteur();
             joueur.getPopJ().updateCompteur();
             y++;
-        }
         String res = "";
         for (Ressource r : joueur.getRessources()){
             if (r.count < 0) res = r.getClass() + "";
@@ -75,3 +72,4 @@ public class Main {
         Toolbox.print("Fin de partie :) Merci d'avoir joué !!");
     }
 }
+

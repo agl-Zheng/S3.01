@@ -11,6 +11,7 @@ public class Construire {
     private ArrayList<String> batimentsNames;
     private Map map;
     private Menu menu;
+    private boolean quit;
 
     public Construire(Map map){
         this.map = map;
@@ -20,6 +21,7 @@ public class Construire {
             this.batimentsNames.add(this.batiments[i].getName());
         }
         this.menu = new Menu("Construire", "Que voulez-vous construire", this.batimentsNames, this.map);
+        quit = true;
     }
 
     public String toString(){
@@ -35,7 +37,7 @@ public class Construire {
         return new BatimentVide();
     }
 
-    public Map build(Joueur j) throws IOException, NotBoundException{
+    public Map build(Joueur j) throws IOException, NotBoundException, InterruptedException{
         String battype = "";
         System.out.println(this);
         if (this.menu.inputValidation()){
@@ -49,24 +51,23 @@ public class Construire {
             ArrayList<Integer> cooConstru = new ArrayList<>();
             Batiment tempb = new BatimentVide();
             while (actif) {
+                quit = true;
                 Toolbox.clearScreen();
                 System.out.println(map);
                 lecteur = new BufferedReader(new InputStreamReader(System.in));
-                actif = temp.moveCurseur(lecteur);
+                actif = temp.moveCurseur(lecteur, true, quit);
                 cooConstru = temp.getCooCurseur();
                 System.out.println(map);
                 tempb = map.getCellule(cooConstru.get(1) , cooConstru.get(0));
-                if (!(tempb instanceof BatimentVide)){
-                    System.out.println("Il y a déjà un batiment ici");
-                    actif = true;
-                }
             }
-            Batiment b = this.parseBatiment(battype);
-            try{this.map.setCellule(b, cooConstru.get(0), cooConstru.get(1));}
-            catch(NotBoundException e){e.printStackTrace();}
-
-            j.decreaseRes(new int[]{b.getMoney(), 0, b.getMaterial(), 0, 0});
-            b.applySpecificRule(j);
+            if (!quit){
+                Batiment b = this.parseBatiment(battype);
+                try{this.map.setCellule(b, cooConstru.get(0), cooConstru.get(1));}
+                catch(NotBoundException e){e.printStackTrace();}
+    
+                j.decreaseRes(new int[]{b.getMoney(), 0, b.getMaterial(), 0, 0});
+                b.applySpecificRule(j);
+            }
 
             System.out.println(this.map);
         }

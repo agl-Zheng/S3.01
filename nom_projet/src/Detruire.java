@@ -8,6 +8,7 @@ import java.util.ArrayList;
 
 public class Detruire {
     private Map map;
+    private boolean quit;
 
     public Detruire(Map map){
         this.map = map;
@@ -17,7 +18,7 @@ public class Detruire {
         return "Quelle case voulez-vous détruire : ";
     }
 
-    public Map destruct(Joueur j) throws IOException, NotBoundException{
+    public Map destruct(Joueur j) throws IOException, NotBoundException, InterruptedException{
         System.out.println(this);
         Curseur temp = new Curseur(map);
         System.out.println(map);
@@ -26,23 +27,23 @@ public class Detruire {
         ArrayList<Integer> cooConstru = new ArrayList<>();
         Batiment b = new BatimentVide();
         while (actif) {
+            quit = true;
             Toolbox.clearScreen();
             System.out.println(map);
             lecteur = new BufferedReader(new InputStreamReader(System.in));
-            actif = temp.moveCurseur(lecteur);
+            actif = temp.moveCurseur(lecteur, false, quit);
             cooConstru = temp.getCooCurseur();
             System.out.println(map);
             b = map.getCellule(cooConstru.get(1), cooConstru.get(0));
-            if (b instanceof BatimentVide){
-                System.out.println("Il n'y a rien à détruire ici");
-                actif = true;
-            }
         }
-        try{this.map.setCellule(new BatimentVide(), cooConstru.get(0), cooConstru.get(1));}
-        catch(NotBoundException e){e.printStackTrace();}
-        b.disableSpecificRule(j);
+        if(!quit){
+            try{this.map.setCellule(new BatimentVide(), cooConstru.get(0), cooConstru.get(1));}
+            catch(NotBoundException e){e.printStackTrace();}
+            b.disableSpecificRule(j);
+            Toolbox.print("Vous avez détruit un batiment");
+            Thread.sleep(500);
+        }
         System.out.println(this.map);
-        System.out.println("Vous avez détruit un batiment");
         return this.map;
     }
 }
