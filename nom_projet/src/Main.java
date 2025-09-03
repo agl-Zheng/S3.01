@@ -1,9 +1,9 @@
 package nom_projet.src;
 
 import java.io.IOException;
+import java.lang.reflect.Array;
 import java.rmi.NotBoundException;
-
-import nom_projet.test.testToolbox;
+import java.util.ArrayList;
 
 public class Main {
 
@@ -38,10 +38,26 @@ public class Main {
                 try{tour=menu.calls(joueur);}
                 catch(IOException e){System.err.println(e.getStackTrace());}
                 catch(NotBoundException nbe){System.err.println(nbe.getStackTrace());}
-            }
             if(i>3){
-                
-                } 
+                ArrayList<Integer> tab= new ArrayList<>(Evenement.evenement(joueur));
+                {
+                    String[] tabString= new String[7];
+                    if (!tab.isEmpty() && tab != null){
+                        for(int z=0;z<tab.size();z++){
+                            if(tab.get(z)>0)tabString[z]="+"+tab.get(z);
+                            else tabString[z]=tab.get(z)+"";
+                        } 
+                    }
+                    Toolbox.print("Voici vos gains et pertes : ");
+                    System.out.println("Argent : " + tabString[0]);
+                    System.out.println("Population : " + tabString[1]);
+                    System.out.println("Eau : " + tabString[2]);
+                    System.out.println("Nourriture : " + tabString[3]);
+                    System.out.println("Materiaux : " + tabString[4]);
+                }
+            }
+                else Toolbox.print("Aucun Évenement n'a eu lieu");
+                Thread.sleep(2000);
             }
             joueur.getArgentJ().updateCompteur();
             joueur.getEauJ().updateCompteur();
