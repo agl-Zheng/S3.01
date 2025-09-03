@@ -14,9 +14,8 @@ public class testSauvegarde {
     public static void main(String[] args) throws NotBoundException, IOException{
         Map terrain = new Map(10, 10);
         terrain.setCellule(new Banque(),1,1);
-        Sauvegarde sv = new Sauvegarde(terrain,new Joueur(Intro.nomUser));
-        sv.saveMap(args);
-        sv.saveJoueur(args);
+        Joueur j = new Joueur("dd");
+        Sauvegarde.sauvegardePartie(terrain, j);
     }
     
 

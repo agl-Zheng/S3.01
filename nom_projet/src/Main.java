@@ -5,11 +5,18 @@ import java.rmi.NotBoundException;
 
 public class Main {
 
-    public static void main(String[] args) throws NotBoundException, InterruptedException {  
+    public static void main(String[] args) throws NotBoundException, InterruptedException, IOException {  
         Toolbox.clearScreen(); 
         Intro.lancerIntro();
-        Joueur joueur = new Joueur(Intro.nomUser);
-        Map map2 = new Map(10, 10);
+        Joueur joueur ;
+        Map map2;
+        if(Intro.chargerSauvegarde){
+            map2 = ChargePartie.chargeMap();
+            joueur = new Joueur(Intro.nomUser);
+        }else {
+            joueur = new Joueur(Intro.nomUser);
+            map2 = new Map(10, 10);
+        }
         Menu menu;
         
         int i=0;

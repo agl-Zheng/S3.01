@@ -9,6 +9,7 @@ public class Intro {
     //Classe qui "libère le main"
         static List<String[]> intro;
         public static String nomUser = "Carle";
+        static boolean chargerSauvegarde = false;
 
 
         public static void lancerIntro() throws InterruptedException{
@@ -45,7 +46,7 @@ public class Intro {
                 nomUser = " " + reader.readLine() + " ";
                 Toolbox.print("Bienvenue " + nomUser +" :)");
                 } else if (choix == 2) { 
-                    Toolbox.print("Pas encore implémenté");
+                    chargerSauvegarde = true;
                 } else if (choix == 3) {
                     //Main.fini=true;
                     System.out.println("Au revoir ! :)");

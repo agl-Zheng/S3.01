@@ -63,10 +63,7 @@ public class Menu {
     }
 
     private boolean callSauvegarde(Joueur j) throws IOException, NotBoundException{
-        if (this.ans.equalsIgnoreCase("sauvegarder")){
-            Sauvegarde save = new Sauvegarde(map, j);
-            save.sauvegardePartie();
-        }
+        Sauvegarde.sauvegardePartie(map, j);
         return true;
     }
 

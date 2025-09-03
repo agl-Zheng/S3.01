@@ -12,45 +12,39 @@ public class Sauvegarde {
 
     Joueur joueur;
     Map map;
-    public Sauvegarde(Map map,Joueur joueur) throws IOException{
-        this.joueur = joueur;
-        this.map = map;
-        Path chemin = Paths.get("nom_projet/data");
-        if(!Files.exists(chemin)){
-            Files.createDirectory(chemin);
-        }
-    }
 
-    public void saveMap() throws NotBoundException {
+    public static void saveMap(Map map,Joueur joueur) throws NotBoundException {
         String csvFile = "nom_projet/data/terrain.csv";
         
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(csvFile))) {
 
-            writer.write(String.join(";" ));
+            writer.write(String.join(";"));
 
             // Écrire les données ligne par ligne
             for(int i = 0; i < 10; i++){
                 for(int j = 0; j < 9.; j++){ //TODO Ajout getter taille map
-                    writer.write(this.map.getCellule(i,j).getName());
+                    writer.write(map.getCellule(i,j).getName());
                     writer.write(";");
                 }
-                writer.write(this.map.getCellule(i,9).getName());
-                writer.newLine();
+                writer.write(map.getCellule(i,9).getName());
+                if(i <9){
+                    writer.newLine();
+                }
             }
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
 
-    public void saveJoueur() throws NotBoundException, IOException {
+    public static void saveJoueur(Map map,Joueur joueur) throws NotBoundException, IOException {
         String csvFile = "nom_projet/data/joueur.csv";
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(csvFile))) {
 
             writer.write(String.join(";" ));
             
-            writer.write(this.joueur.getName());
+            writer.write(joueur.getName());
 
-            for(Ressource ressource: this.joueur.getRessources()){
+            for(Ressource ressource: joueur.getRessources()){
                 writer.newLine();
                 writer.write(ressource.getCount() + "");
                 writer.write(";");
@@ -63,9 +57,13 @@ public class Sauvegarde {
         }
     }
 
-    public void sauvegardePartie() throws NotBoundException, IOException{
-        this.saveMap();
-        this.saveJoueur();
+    public static void sauvegardePartie(Map map,Joueur joueur) throws NotBoundException, IOException{
+        Path chemin = Paths.get("nom_projet/data");
+        if(!Files.exists(chemin)){
+            Files.createDirectory(chemin);
+        }
+        saveMap(map, joueur);
+        saveJoueur(map, joueur);
         System.out.println("Sauvegarder avec succès !");
     }
 }
