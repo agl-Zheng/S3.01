@@ -57,8 +57,8 @@ public class Menu {
         return true;
     }
     
-    private boolean callDestruct(){
-        if (this.ans.equalsIgnoreCase("detruire")) new Detruire();
+    private boolean callDestruct() throws IOException, NotBoundException{
+        if (this.ans.equalsIgnoreCase("detruire")) new Detruire(map).destruct();
         return true;
     }
 

@@ -5,7 +5,6 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.rmi.NotBoundException;
 import java.util.ArrayList;
-import java.util.Scanner;
 
 public class Construire {
     private Batiment[] batiments;
@@ -15,7 +14,7 @@ public class Construire {
 
     public Construire(Map map){
         this.map = map;
-        this.batiments = new Batiment[]{new Maison()};
+        this.batiments = new Batiment[]{new Maison(), new Banque(), new Puit(), new Ferme(), new Scierie()};
         this.batimentsNames = new ArrayList<>();
         for (int i = 0; i < this.batiments.length; i++){
             this.batimentsNames.add(this.batiments[i].getName());
@@ -61,9 +60,6 @@ public class Construire {
             try{this.map.setCellule(this.parseBatiment(battype), cooConstru.get(0), cooConstru.get(1));}
             catch(NotBoundException e){e.printStackTrace();}
             System.out.println(this.map);
-            }
-        if (!stop){
-            System.out.println("vous avez construit un batiment");
         }
         return this.map;
     }

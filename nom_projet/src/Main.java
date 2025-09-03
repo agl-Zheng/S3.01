@@ -2,28 +2,12 @@ package nom_projet.src;
 
 import java.io.IOException;
 import java.rmi.NotBoundException;
-import nom_projet.*;
 
 public class Main {
 
     public static void main(String[] args) throws NotBoundException {   
-
-        // Argent A = new Argent();
-        // Eau E = new Eau();
-        // Materiaux M = new Materiaux();
-        // Nourriture N = new Nourriture();
-        // Map map = new Map(10, 10);
-
-        // System.out.println(map);
-        // System.out.println("Argent : "+A.getCount()+"/"+A.getMax()+" (-"+A.getOuttake()+")");
-        // System.out.println("Eau : "+E.getCount()+"/"+E.getMax()+" (-"+E.getOuttake()+")"); 
-        // System.out.println("Materiaux : "+M.getCount()+"/"+M.getMax());
-        // System.out.println("Nourriture : "+N.getCount()+"/"+N.getMax()+" (-"+N.getOuttake()+")"); 
-        // try{map.setCellule(new Maison(), 3, 2);}
-        // catch(NotBoundException e){e.printStackTrace();}
-        // System.out.println(map);
         String nom=" ";
-        System.out.println("Bienvenu dans Medieval Horizon !");
+        System.out.println("Bienvenue dans Medieval Horizon !");
         try {
             Thread.sleep(1500); // pause de 1.5 secondes
         } catch (InterruptedException e) {

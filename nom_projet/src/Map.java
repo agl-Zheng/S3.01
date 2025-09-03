@@ -49,11 +49,18 @@ public class Map {
 
     @Override
     public String toString(){
-        String res = "";
+        String res = "  ";
+        char c = 'A';
+        for(int i = 0; i < this.nbColonne; i++){
+            res += i+1 + "  ";
+        }
+        res += '\n';
         for(int i = 0; i < contenu.size(); i++){
+            res += c;
+            c++;
             for(int j = 0; j < contenu.get(i).size(); j++){
                 if(contenu.get(i).get(j).getSymbol() == ' '){
-                    res += " . ";
+                    res += " • ";
                 }else{
                     res += " " + contenu.get(i).get(j).getSymbol() + " ";
                 }

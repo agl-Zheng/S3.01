@@ -1,6 +1,6 @@
 package nom_projet.src;
 
-public class Puit {
+public class Puit extends Batiment{
     private String name;
     private String description;
     private int costA;
@@ -9,7 +9,7 @@ public class Puit {
     private int NourritureW;
     
     public Puit(){
-        this.name = "Puit";
+        this.name = "puit";
         this.description = "Un batiment pour avoir de l'eau";
         this.costA = 5;
         this.costM = 4;
