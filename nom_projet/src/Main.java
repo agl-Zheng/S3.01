@@ -1,7 +1,6 @@
 package nom_projet.src;
 
 import java.io.IOException;
-import java.lang.reflect.Array;
 import java.rmi.NotBoundException;
 import java.util.ArrayList;
 
@@ -39,7 +38,9 @@ public class Main {
                 catch(IOException e){System.err.println(e.getStackTrace());}
                 catch(NotBoundException nbe){System.err.println(nbe.getStackTrace());}
             }if(i>3){
-                ArrayList<Integer> tab= new ArrayList<>(Evenement.evenement(joueur));
+                ArrayList<Integer> tab;
+                try{tab = new ArrayList<>(Evenement.evenement(joueur));}
+                catch(NullPointerException e){tab = new ArrayList<>();}
                 String[] tabString= new String[7];
                 if (!tab.isEmpty() && tab != null){
                     for(int z=0;z<tab.size();z++){
