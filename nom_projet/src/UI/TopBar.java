@@ -1,6 +1,6 @@
 package nom_projet.src.UI;
 
-public class TopBar implements Interface{
+public class TopBar implements Visuel{
     public boolean visible; 
 
     public void afficher(){

@@ -3,12 +3,19 @@ package nom_projet.src ;
 import java.rmi.NotBoundException;
 import java.util.ArrayList;
 
-public class Map {
+import nom_projet.src.UI.Visuel;
+
+public class Map implements Visuel{
+
+    public boolean visible = true; 
+
+    // Visuel map = new Visuel();
     private int nbLigne;
     private int nbColonne;
     private ArrayList<ArrayList<Batiment>> contenu; //TODO: Temporaire à remplacer par ArrayList<ArrayList<Batiment>>
 
     public Map(int nbLigne, int nbColonne){
+        this.visible = true;
         this.nbLigne = nbLigne;
         this.nbColonne = nbColonne;
         this.contenu = new ArrayList<ArrayList<Batiment>>();
@@ -49,28 +56,42 @@ public class Map {
     @Override
     public String toString(){
         String res = "  ";
-        char c = 'A';
-        for(int i = 0; i < this.nbColonne; i++){
-            res += i+1 + "  ";
-        }
-        res += '\n';
-        for(int i = 0; i < contenu.size(); i++){
-            res += c;
-            c++;
-            for(int j = 0; j < contenu.get(i).size(); j++){
-                try {
-                    if (this.getCellule(i, j) instanceof BatimentVide){
-                        res += " " + contenu.get(i).get(j).getSymbol();
-                    }else{
-                        res += contenu.get(i).get(j).getSymbol();
-                    }
-                } catch (NotBoundException e) {
-                    // TODO Auto-generated catch block
-                    e.printStackTrace();
-                }
+
+        if(visible){
+        
+            char c = 'A';
+            for(int i = 0; i < this.nbColonne; i++){
+                res += i+1 + "  ";
             }
-            res += "\n" ;
+            res += '\n';
+            for(int i = 0; i < contenu.size(); i++){
+                res += c;
+                c++;
+                for(int j = 0; j < contenu.get(i).size(); j++){
+                    try {
+                        if (this.getCellule(i, j) instanceof BatimentVide){
+                            res += " " + contenu.get(i).get(j).getSymbol();
+                        }else{
+                            res += contenu.get(i).get(j).getSymbol();
+                        }
+                    } catch (NotBoundException e) {
+                        // TODO Auto-generated catch block
+                        e.printStackTrace();
+                    }
+                }
+                res += "\n" ;
+            }
         }
         return res;
+
+ 
+    }
+
+    public void afficher(){
+        this.visible = true;
+    }
+
+    public void cacher(){
+        this.visible = false;
     }
 }
