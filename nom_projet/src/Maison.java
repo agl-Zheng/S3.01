@@ -45,5 +45,6 @@ public class Maison extends Batiment{
         j.getNourritureJ().decreaseOuttake(this.getInhabitant());
         j.getEauJ().decreaseOuttake(this.getInhabitant());
         j.getPopJ().setMax(j.getPopJ().getMax() - capacity);
+        j.getPopJ().spend(this.getInhabitant());
     }
 }

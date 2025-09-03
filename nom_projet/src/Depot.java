@@ -5,7 +5,7 @@ public class Depot extends Batiment {
     private boolean active;
 
     public Depot() {
-        this.name = "Depot";
+        this.name = "depot";
         this.description = "Un batiment pour améloré son stockage";
         this.moneyCost = 4;
         this.materialCost = 6;
@@ -32,9 +32,9 @@ public class Depot extends Batiment {
     public void disableSpecificRule(Joueur j) {
         if (active){
             j.getArgentJ().setMax(j.getArgentJ().max - this.stockW);
-            j.getEauJ().setMax(j.getArgentJ().max - this.stockW);
-            j.getMatJ().setMax(j.getArgentJ().max - this.stockW);
-            j.getNourritureJ().setMax(j.getArgentJ().max - this.stockW);
+            j.getEauJ().setMax(j.getEauJ().max - this.stockW);
+            j.getMatJ().setMax(j.getMatJ().max - this.stockW);
+            j.getNourritureJ().setMax(j.getNourritureJ().max - this.stockW);
         }
     }
 }

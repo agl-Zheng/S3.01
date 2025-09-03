@@ -28,7 +28,7 @@ public class ChargePartie {
         for(int i = 1; i < temp.size(); i++ ){
             for(int j = 0; j < temp.get(i).length; j++){
                 System.out.println(i);
-                terrain.setCellule(Toolbox.parseBatiment(temp.get(i)[j]), i, j);
+                //setCellule(Toolbox.parseBatiment(temp.get(i)[j]), i, j);
             }
         }
         
