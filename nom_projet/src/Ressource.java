@@ -3,4 +3,57 @@ package nom_projet.src;
 public abstract class Ressource {
     private int count;
     private int max;
+    private int intake;
+    private int outtake;
+
+    public String toString(){
+        return this.count + "/" + this.max + " (" + this.sign() + (this.intake - this.outtake) + ")";
+    }
+    protected char sign(){
+        if (this.intake - this.outtake < 0) return '-';
+        return '+';
+    }
+
+    public void increaseIntake(int intake) {
+        this.intake += intake;
+    }
+
+    public void increaseOuttake(int outtake) {
+        this.outtake += outtake;
+    }
+
+   public void decreaseIntake(int intake) {
+        this.intake -= intake;
+    }
+
+    public void decreaseOuttake(int outtake) {
+        this.outtake -= outtake;
+    }
+
+        public int getCount() {
+        return count;
+    }
+
+    public int getIntake() {
+        return intake;
+    }
+
+    public int getOuttake() {
+        return outtake;
+    }
+
+    public int getMax() {
+        return max;
+    }
+    
+    public void updateCompteur() {
+        this.count = this.count+this.intake-this.outtake;
+        if(this.count>this.max){
+            this.count=this.max;
+        }
+        else if(this.count<0){
+            this.count=0;
+        }
+    }
+
 }
