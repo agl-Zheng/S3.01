@@ -64,7 +64,7 @@ public class Scierie extends Batiment{
 
     public void applySpecificRule(Joueur j){
         if(!this.IncreasedIntake){
-        j.getArgentJ().increaseIntake(this.MatW);
+        j.getMatJ().increaseIntake(this.MatW);
         this.IncreasedIntake = true;
         
     }
