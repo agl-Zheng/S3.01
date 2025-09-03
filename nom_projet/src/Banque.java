@@ -11,7 +11,7 @@ public class Banque extends Batiment{
     
     public Banque(){
         this.name = "banque";
-        this.description = "Un batiment pour avoir de la nourriture";
+        this.description = "Un batiment pour avoir de l'argent";
         this.costA = 6;
         this.costM = 2;
         this.symbol = 'B';
