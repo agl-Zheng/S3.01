@@ -18,8 +18,8 @@ public class Toolbox {
    public static final String ANSI_CYAN = "\u001b[36m";
    public static final String ANSI_WHITE = "\u001b[37m";
 
-   public static final Batiment[] listeBatiments = new Batiment[]{new Maison(), new Banque(), new Ferme(), new Puit(), new Scierie()};
-   public static final ArrayList<String> BatimentsNames = new ArrayList<>(Arrays.asList("maison", "banque", "ferme", "puit", "scierie"));
+   public static final Batiment[] listeBatiments = new Batiment[]{new Maison(), new Banque(), new Ferme(), new Puit(), new Scierie(), new Depot()};
+   public static final ArrayList<String> BatimentsNames = new ArrayList<>(Arrays.asList("maison", "banque", "ferme", "puit", "scierie", "depot"));
 
     //scanner pour read csv et mettre dans list, readCSV(mettre depuis groupe-12 chemin vers csv) utiliser délimiteurs ';' 
     public static List<String[]> readCSV(String filePath) throws java.io.IOException {
