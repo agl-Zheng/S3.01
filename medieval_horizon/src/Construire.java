@@ -46,6 +46,8 @@ public class Construire {
 
             Curseur temp = new Curseur(map);
             System.out.println(map);
+            System.out.println("Déplaces-toi avec Z, Q, S ou D. Appuies sur V pour Valider, et X pour revenir en arrière.");
+            System.out.println("N'oublies pas d'appuyer sur Entrée [↵] après chaque touche !");
             BufferedReader lecteur;
             boolean actif = true;
             ArrayList<Integer> cooConstru = new ArrayList<>();
