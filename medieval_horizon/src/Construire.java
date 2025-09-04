@@ -24,8 +24,8 @@ public class Construire {
         quit = true;
     }
 
-    public String toString(){
-        return this.menu + "";
+    public String toString(Joueur j){
+        return j.toString() + this.menu + "";
     }
 
     private Batiment parseBatiment(String bat){
@@ -39,7 +39,8 @@ public class Construire {
 
     public Map build(Joueur j) throws IOException, NotBoundException, InterruptedException{
         String battype = "";
-        System.out.println(this);
+        Toolbox.clearScreen();
+        System.out.println(this.toString(j) + "\n");
         if (this.menu.inputValidation()){
             battype = this.menu.getAns();
             System.out.println("Où voulez-vous construire : ");

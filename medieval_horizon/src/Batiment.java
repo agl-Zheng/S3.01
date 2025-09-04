@@ -41,7 +41,7 @@ public abstract class Batiment {
     }
 
     public String toString(){
-        return this.symbol + " - " + this.moneyCost + " PO - " + this.materialCost + " MATERIAL\n" + description;
+        return this.symbol + " - " + this.moneyCost + " 💲 - " + this.materialCost + " 🪵\n" + description;
     }
 
     public abstract void applySpecificRule(Joueur j);
