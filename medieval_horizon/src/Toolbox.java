@@ -140,5 +140,9 @@ public class Toolbox {
         
         return ANSI_BLUE + "▒" + barre + "▒ \n " + texte + " \n" + "▒" + barre + "▒" + ANSI_RESET;
     }
-        
+    
+    public static void aucuneSauvegardeMsg() throws InterruptedException{
+        Toolbox.print("Acune Sauvegarde, lancement d'une nouvelle partie");
+        Thread.sleep(1000);
+    }
 }
