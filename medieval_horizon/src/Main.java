@@ -6,7 +6,7 @@ import java.util.ArrayList;
 
 public class Main {
 
-    public static void main(String[] args) throws NotBoundException, InterruptedException, IOException {  
+    public static void main(String[] args) throws IndexOutOfMapException, InterruptedException, IOException, NotBoundException {  
         Toolbox.clearScreen(); 
         Intro.lancerIntro();
         Joueur joueur ;
@@ -29,7 +29,7 @@ public class Main {
         while (joueur.getArgentJ().getCount()>0 && joueur.getEauJ().getCount()>0 && joueur.getNourritureJ().getCount()>0) {
             Toolbox.clearScreen();
             i++;
-            menu = new Menu("Menu principal", "Que voulez vous faire",new String[]{"Construire","Detruire","Passer","Sauvegarder","Quitter"}, map2);
+            menu = new Menu("Menu principal", "Que voulez vous faire",new String[]{"Construire","Detruire","Passer","Regle","Sauvegarder","Quitter"}, map2);
             boolean tour=true;
             while(tour){
                 Toolbox.clearScreen();
