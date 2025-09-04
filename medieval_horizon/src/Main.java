@@ -20,6 +20,7 @@ public class Main {
         }else {
             if(Intro.chargerSauvegarde){
                 Toolbox.aucuneSauvegardeMsg();
+                Intro.lancerIntro();
             }
             joueur = new Joueur(Intro.nomUser);
             map2 = new Map(10, 10);
