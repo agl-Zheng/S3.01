@@ -139,11 +139,11 @@ public class Toolbox {
             barre += "█";
         }
         
-        return ANSI_BLUE + "▒" + barre + "▒ \n " + texte + " \n" + "▒" + barre + "▒" + ANSI_RESET;
+        return ANSI_BLUE + "▒" + barre + "▒ \n " + texte + " \n" + ANSI_BLUE  + "▒" + barre + "▒" + ANSI_RESET;
     }
     
     public static void aucuneSauvegardeMsg() throws InterruptedException{
-        Toolbox.print("Acune Sauvegarde, lancement d'une nouvelle partie");
+        Toolbox.print("Aucune Sauvegarde");
         Thread.sleep(1000);
     }
 }

@@ -42,9 +42,10 @@ public class Intro {
                 String input = reader.readLine();
                 int choix = Integer.parseInt(input);
                 if (choix == 1) {
-                Toolbox.print("Quel est votre nom ? : \n");
+                Toolbox.print("Quel est votre nom ? : ");
                 nomUser = " " + reader.readLine() + " ";
-                Toolbox.print("Bienvenue " + nomUser +" :)");
+                Toolbox.print( "\n" + Toolbox.ANSI_BLUE + "Bienvenue " + nomUser +" :)" + Toolbox.ANSI_RESET);
+                Thread.sleep(1000);
                 } else if (choix == 2) { 
                     chargerSauvegarde = true;
                 } else if (choix == 3) {

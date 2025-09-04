@@ -32,12 +32,10 @@ public class Main {
             menu = new Menu("Menu principal", "Que voulez vous faire",new String[]{"Construire","Detruire","Passer","Regle","Sauvegarder","Quitter"}, map2);
             boolean tour=true;
             while(tour){
-                Toolbox.clearScreen();
-                System.out.println(map2);
-                System.out.println("map de " +joueur.getName() + "\n---");
-                System.out.println(joueur);
-                System.out.println("tour "+i);
-                System.out.println(menu);
+                System.out.println(map2.toString());
+                System.out.println(Toolbox.ANSI_GREY + "TOUR "+i + "  -  " + joueur.getName().toUpperCase()+Toolbox.ANSI_RESET);
+                System.out.println(Toolbox.encadrer1(joueur.toString()));
+                System.out.println(Toolbox.encadrer2(menu.toString()));
                 try{tour=menu.calls(joueur,i);}
                 catch(IOException e){System.err.println(e.getStackTrace());}
                 catch(NotBoundException nbe){System.err.println(nbe.getStackTrace());}
