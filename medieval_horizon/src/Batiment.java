@@ -41,7 +41,7 @@ public abstract class Batiment {
     }
 
     public String toString(){
-        return symbol + " - "+ name.toUpperCase() + "\n" + this.moneyCost + " PO - " + this.materialCost + " WOOD\n" + description;
+        return this.symbol + " - " + this.moneyCost + " PO - " + this.materialCost + " MATERIAL\n" + description;
     }
 
     public abstract void applySpecificRule(Joueur j);

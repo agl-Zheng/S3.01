@@ -37,10 +37,13 @@ public class Menu {
     public String toString(){
         String opts = "["+ Toolbox.ANSI_RED + this.label.toUpperCase() + Toolbox.ANSI_RESET + "] \n";
         for (int i = 0; i < this.options.size(); i++){
-            opts += this.options.get(i) + "\n";
+            if(this.options.contains("maison")){
+                opts += this.options.get(i) + Toolbox.parseBatiment(this.options.get(i)) + "\n";
+            }else{
+                opts += this.options.get(i) + "\n";
+            }
         }
         return opts + "-> " + this.msg + " : ";
-
     }
 
     public boolean containsInitial(ArrayList<String> list, String initial){

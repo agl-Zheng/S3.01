@@ -5,11 +5,11 @@ public class Depot extends Batiment {
     private boolean active;
 
     public Depot() {
-        this.name = "depot";
-        this.description = "Un batiment pour améloré son stockage";
-        this.moneyCost = 4;
-        this.materialCost = 6;
-        this.symbol = " 🏬";
+        super.name = "depot";
+        super.description = "Un batiment pour amélorer le stockage des ressources";
+        super.moneyCost = 4;
+        super.materialCost = 6;
+        super.symbol = " 🏬";
         this.stockW = 5;
     }
 
