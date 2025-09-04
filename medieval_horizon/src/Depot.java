@@ -6,7 +6,7 @@ public class Depot extends Batiment {
 
     public Depot() {
         super.name = "depot";
-        super.description = "Un batiment pour amélorer le stockage des ressources";
+        super.description = "Un batiment pour ameliorer le stockage des ressources";
         super.moneyCost = 4;
         super.materialCost = 6;
         super.symbol = " 🏬";
