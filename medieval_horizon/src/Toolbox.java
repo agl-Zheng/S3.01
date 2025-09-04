@@ -17,6 +17,7 @@ public class Toolbox {
    public static final String ANSI_PURPLE = "\u001b[35m";
    public static final String ANSI_CYAN = "\u001b[36m";
    public static final String ANSI_WHITE = "\u001b[37m";
+   public static final String ANSI_GREY = "\u001b[90m";
 
    public static final Batiment[] listeBatiments = new Batiment[]{new Maison(), new Banque(), new Ferme(), new Puit(), new Scierie(), new Depot()};
    public static final ArrayList<String> BatimentsNames = new ArrayList<>(Arrays.asList("maison", "banque", "ferme", "puit", "scierie", "depot"));
