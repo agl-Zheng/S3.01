@@ -30,6 +30,8 @@ public class Detruire {
             quit = true;
             Toolbox.clearScreen();
             System.out.println(map);
+            System.out.println("Déplaces-toi avec Z, Q, S ou D. Appuies sur V pour Valider, et X pour revenir en arrière.");
+            System.out.println("N'oublies pas d'appuyer sur Entrée [↵] après chaque touche !\n");
             lecteur = new BufferedReader(new InputStreamReader(System.in));
             boolean[] tab = temp.moveCurseur(lecteur, false, quit);
             actif = tab[0];
