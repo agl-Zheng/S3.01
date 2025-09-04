@@ -36,7 +36,7 @@ public class Sauvegarde {
         }
     }
 
-    public static void saveJoueur(Map map,Joueur joueur) throws NotBoundException, IOException {
+    public static void saveJoueur(Map map,Joueur joueur, int tour) throws NotBoundException, IOException {
         String csvFile = "medieval_horizon/data/joueur.csv";
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(csvFile))) {
 
@@ -54,16 +54,18 @@ public class Sauvegarde {
                 writer.write(";");
                 writer.write(ressource.getOuttake()+ "");
             }
+            writer.newLine();
+            writer.write(tour+"");
         }
     }
 
-    public static void sauvegardePartie(Map map,Joueur joueur) throws NotBoundException, IOException{
+    public static void sauvegardePartie(Map map,Joueur joueur, int tour) throws NotBoundException, IOException{
         Path chemin = Paths.get("medieval_horizon/data");
         if(!Files.exists(chemin)){
             Files.createDirectory(chemin);
         }
         saveMap(map, joueur);
-        saveJoueur(map, joueur);
+        saveJoueur(map, joueur,tour);
         System.out.println("Sauvegarder avec succès !");
     }
 }

@@ -72,10 +72,8 @@ public class Menu {
         return true;
     }
 
-    private boolean callSauvegarde(Joueur j) throws IOException, NotBoundException{
-        if (this.ans.equalsIgnoreCase("sauvegarde") || this.ans.equalsIgnoreCase("s")){
-            Sauvegarde.sauvegardePartie(map, j);
-        }
+    private boolean callSauvegarde(Joueur j, int tour) throws IOException, NotBoundException{
+        Sauvegarde.sauvegardePartie(map, j, tour);
         return true;
     }
 
@@ -89,13 +87,13 @@ public class Menu {
     }
     
 
-    public boolean calls(Joueur j) throws IOException, NotBoundException, InterruptedException{
+    public boolean calls(Joueur j, int tour) throws IOException, NotBoundException, InterruptedException{
         boolean isSelected = false;
         boolean valideInput  = this.inputValidation();
         if(valideInput && !isSelected){
             isSelected = callConstruct(j);
             isSelected = callDestruct(j);
-            isSelected = callSauvegarde(j);
+            isSelected = callSauvegarde(j,tour);
             isSelected = callQuitter(j);
             if (this.ans.equalsIgnoreCase("passer")) return false;
                 
@@ -106,6 +104,7 @@ public class Menu {
         this.ans = "";
         return true;
     }
+    
 
     public String getAns() {
         return ans;

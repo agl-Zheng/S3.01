@@ -11,17 +11,20 @@ public class Main {
         Intro.lancerIntro();
         Joueur joueur ;
         Map map2;
-        if(Intro.chargerSauvegarde){
+        int i=0;
+        int y=0;
+        if(Intro.chargerSauvegarde && ChargePartie.sauvegardeExist()){
+            i = ChargePartie.chargeTour();
             map2 = ChargePartie.chargeMap();
             joueur = ChargePartie.chargeJoueur();
         }else {
+            if(Intro.chargerSauvegarde){
+                Toolbox.aucuneSauvegardeMsg();
+            }
             joueur = new Joueur(Intro.nomUser);
             map2 = new Map(10, 10);
         }
         Menu menu;
-        
-        int i=0;
-        int y=0;
         while (joueur.getArgentJ().getCount()>0 && joueur.getEauJ().getCount()>0 && joueur.getNourritureJ().getCount()>0) {
             Toolbox.clearScreen();
             i++;
@@ -34,7 +37,7 @@ public class Main {
                 System.out.println(joueur);
                 System.out.println("tour "+i);
                 System.out.println(menu);
-                try{tour=menu.calls(joueur);}
+                try{tour=menu.calls(joueur,i);}
                 catch(IOException e){System.err.println(e.getStackTrace());}
                 catch(NotBoundException nbe){System.err.println(nbe.getStackTrace());}
             }if(i>3){
