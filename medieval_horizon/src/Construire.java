@@ -30,8 +30,8 @@ public class Construire {
 
     private Batiment parseBatiment(String bat){
         for (String s : this.batimentsNames){
-            if (s.equalsIgnoreCase(bat)) {
-                return this.batiments[this.batimentsNames.indexOf(bat.toLowerCase())];
+            if (s.equalsIgnoreCase(bat) || s.substring(0,1).equals(bat)) {
+                return this.batiments[this.batimentsNames.indexOf(s.toLowerCase())];
             }
         }
         return new BatimentVide();

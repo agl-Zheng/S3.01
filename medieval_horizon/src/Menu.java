@@ -42,30 +42,40 @@ public class Menu {
         return opts + "-> " + this.msg + " : ";
 
     }
+
+    public boolean containsInitial(ArrayList<String> list, String initial){
+        boolean rep = false;
+        for (String s : list){
+            if (s.substring(0, 1).toLowerCase().equals(initial.toLowerCase())) rep = true;
+        }
+        return rep;
+    }
     
     public boolean inputValidation() throws IOException{
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         if ((this.ans = br.readLine()) != null && this.options != null && !this.ans.isEmpty()){
             if (this.options.contains(this.ans.substring(0, 1).toUpperCase() + this.ans.substring(1, this.ans.length()).toLowerCase()) 
-            || this.options.contains(this.ans.toLowerCase())) return true;
+            || this.options.contains(this.ans.toLowerCase()) || this.containsInitial(options, ans)) return true;
         }
         return false;
     }
 
     private boolean callConstruct(Joueur j) throws IOException, NotBoundException, InterruptedException{
         Construire c = new Construire(map);
-        if (this.ans.equalsIgnoreCase("construire")) c.build(j);
+        if (this.ans.equalsIgnoreCase("construire") || this.ans.equalsIgnoreCase("c")) c.build(j);
         return true;
     }
     
     private boolean callDestruct(Joueur j) throws IOException, NotBoundException, InterruptedException{
         Detruire d = new Detruire(map);
-        if (this.ans.equalsIgnoreCase("detruire")) d.destruct(j);
+        if (this.ans.equalsIgnoreCase("detruire") || this.ans.equalsIgnoreCase("d")) d.destruct(j);
         return true;
     }
 
     private boolean callSauvegarde(Joueur j) throws IOException, NotBoundException{
-        Sauvegarde.sauvegardePartie(map, j);
+        if (this.ans.equalsIgnoreCase("sauvegarde") || this.ans.equalsIgnoreCase("s")){
+            Sauvegarde.sauvegardePartie(map, j);
+        }
         return true;
     }
 
