@@ -23,7 +23,7 @@ public class Curseur {
         this.map.setCellule(croix, 0, 0);
     }
 
-    public boolean[] moveCurseur(BufferedReader lecteur, boolean isBuilding, boolean quit) throws NotBoundException, IOException, InterruptedException{
+    public boolean[] moveCurseur(BufferedReader lecteur, boolean isBuilding, boolean quit) throws IOException, InterruptedException, NotBoundException{
         this.map.setCellule(buffer,this.coo.get(0) , this.coo.get(1));
         String entree = lecteur.readLine();
         if(entree.length()==1){

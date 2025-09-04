@@ -11,6 +11,7 @@ public class Maison extends Batiment{
         super.name = "maison";
         super.moneyCost = 4;
         super.materialCost = 2;
+        super.description = "Un batiment qui peut acceuillir 4 habitants\nChaque habitant consomme de l'eau et de la nourriture";
         this.capacity = 4;
         this.intakeIncreased = false;
     }
