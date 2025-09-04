@@ -119,5 +119,26 @@ public class Toolbox {
             Thread.currentThread().interrupt();
         }
     }
+
+    public static String encadrer1(String texte){
+        String barre = "";
+        
+        for (int i = 0 ; i<texte.length() ; i++){
+            barre += "-";
+        }
+        
+        return "┍" + barre + "┑ \n " + texte + " \n" + "┕" + barre + "┙" ;
+    }
+
+
+    public static String encadrer2(String texte){
+        String barre = "";
+        
+        for (int i = 0 ; i<texte.length() ; i++){
+            barre += "█";
+        }
+        
+        return ANSI_BLUE + "▒" + barre + "▒ \n " + texte + " \n" + "▒" + barre + "▒" + ANSI_RESET;
+    }
         
 }
