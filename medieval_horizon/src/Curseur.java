@@ -28,13 +28,13 @@ public class Curseur {
         String entree = lecteur.readLine();
         if(entree.length()==1){
             char direction = entree.charAt(0);
-            if(direction == 'd' && this.coo.get(0) < 10){ //TODO Faire get nb colonne 
+            if(direction == 'd' && this.coo.get(0) < 9){ //TODO Faire get nb colonne 
                 this.coo.set(0, this.coo.get(0)+ 1);
             }
             else if(direction == 'q' && this.coo.get(0) > 0){
                 this.coo.set(0, this.coo.get(0)- 1);
             }
-            else if(direction == 's' && this.coo.get(1) < 10){
+            else if(direction == 's' && this.coo.get(1) < 9){
                 this.coo.set(1, this.coo.get(1)+ 1);
             }
             else if(direction == 'z' && this.coo.get(1) > 0){
